@@ -1,0 +1,2 @@
+table,features,method,sample_size,anomaly_count,anomaly_pct,handling
+olist_order_items_dataset + products,"price,freight_value,product_weight_g,volume_cm3",IsolationForest,100000,11613,11.613,flag only

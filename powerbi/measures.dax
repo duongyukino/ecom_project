@@ -1,0 +1,65 @@
+-- Import these measures after loading the two Power BI views.
+-- Format monetary measures as BRL with two decimal places and rates as percentages.
+
+Total Orders = DISTINCTCOUNT(vw_pbi_order_metrics[order_id])
+
+Delivered Orders =
+CALCULATE(
+    [Total Orders],
+    vw_pbi_order_metrics[order_status] = "delivered"
+)
+
+Delivered Rate = DIVIDE([Delivered Orders], [Total Orders])
+
+Item Revenue BRL = SUM(vw_pbi_item_metrics[price])
+
+Freight BRL = SUM(vw_pbi_item_metrics[freight_value])
+
+Items Plus Freight BRL = [Item Revenue BRL] + [Freight BRL]
+
+Average Order Item Revenue BRL =
+DIVIDE(
+    SUM(vw_pbi_order_metrics[item_revenue]),
+    [Total Orders]
+)
+
+Late Orders =
+CALCULATE(
+    [Total Orders],
+    vw_pbi_order_metrics[order_status] = "delivered",
+    vw_pbi_order_metrics[is_late] = TRUE()
+)
+
+Late Order Rate = DIVIDE([Late Orders], [Delivered Orders])
+
+Average Delivery Days = AVERAGE(vw_pbi_order_metrics[delivery_days])
+
+Payment Mismatch Orders =
+CALCULATE(
+    [Total Orders],
+    FILTER(
+        vw_pbi_order_metrics,
+        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
+    )
+)
+
+Mismatch Absolute BRL =
+CALCULATE(
+    SUMX(
+        vw_pbi_order_metrics,
+        ABS(vw_pbi_order_metrics[payment_reconciliation_diff])
+    ),
+    FILTER(
+        vw_pbi_order_metrics,
+        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
+    )
+)
+
+Mismatch Net BRL =
+CALCULATE(
+    SUM(vw_pbi_order_metrics[payment_reconciliation_diff]),
+    FILTER(
+        vw_pbi_order_metrics,
+        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
+    )
+)

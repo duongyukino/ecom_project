@@ -1,0 +1,25 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_ORDERS_STAR : customer_key
+    DIM_CUSTOMER ||--o{ FACT_ORDER_ITEMS_STAR : customer_key
+    DIM_SELLER ||--o{ FACT_ORDER_ITEMS_STAR : seller_key
+    DIM_PRODUCT ||--o{ FACT_ORDER_ITEMS_STAR : product_key
+    DIM_DATE ||--o{ FACT_ORDERS_STAR : purchase_date_key
+    DIM_DATE ||--o{ FACT_ORDER_ITEMS_STAR : purchase_date_key
+    FACT_ORDERS_STAR {
+        string order_id
+        bigint customer_key
+        int purchase_date_key
+        int item_count
+        double item_revenue
+        double payment_total
+    }
+    FACT_ORDER_ITEMS_STAR {
+        string order_id
+        int order_item_id
+        bigint customer_key
+        bigint seller_key
+        bigint product_key
+        int purchase_date_key
+        double price
+        double freight_value
+    }

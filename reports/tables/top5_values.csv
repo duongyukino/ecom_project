@@ -1,0 +1,261 @@
+table,column,rank,value,count,pct_non_null
+olist_customers_dataset,customer_id,1,06b8999e2fba1a1fbc88172c00ba8bc7,1,0.001
+olist_customers_dataset,customer_id,2,18955e83d337fd6b2def6b18a428ac77,1,0.001
+olist_customers_dataset,customer_id,3,4e7b3e00288586ebd08712fdd0374a03,1,0.001
+olist_customers_dataset,customer_id,4,b2b6027bc5c5109e529d4dc6358b12c3,1,0.001
+olist_customers_dataset,customer_id,5,4f2d8ab171c80ec8364f7c12e35b23ad,1,0.001
+olist_customers_dataset,customer_unique_id,1,8d50f5eadf50201ccdcedfb9e2ac8455,17,0.0171
+olist_customers_dataset,customer_unique_id,2,3e43e6105506432c953e165fb2acf44c,9,0.0091
+olist_customers_dataset,customer_unique_id,3,1b6c7548a2a1f9037c1fd3ddfed95f33,7,0.007
+olist_customers_dataset,customer_unique_id,4,6469f99c1f9dfae7733b25662e7f1782,7,0.007
+olist_customers_dataset,customer_unique_id,5,ca77025e7201e3b30c44b472ff346268,7,0.007
+olist_customers_dataset,customer_zip_code_prefix,1,22790,142,0.1428
+olist_customers_dataset,customer_zip_code_prefix,2,24220,124,0.1247
+olist_customers_dataset,customer_zip_code_prefix,3,22793,121,0.1217
+olist_customers_dataset,customer_zip_code_prefix,4,24230,117,0.1177
+olist_customers_dataset,customer_zip_code_prefix,5,22775,110,0.1106
+olist_customers_dataset,customer_city,1,sao paulo,15540,15.6274
+olist_customers_dataset,customer_city,2,rio de janeiro,6882,6.9207
+olist_customers_dataset,customer_city,3,belo horizonte,2773,2.7886
+olist_customers_dataset,customer_city,4,brasilia,2131,2.143
+olist_customers_dataset,customer_city,5,curitiba,1521,1.5296
+olist_customers_dataset,customer_state,1,SP,41746,41.9807
+olist_customers_dataset,customer_state,2,RJ,12852,12.9242
+olist_customers_dataset,customer_state,3,MG,11635,11.7004
+olist_customers_dataset,customer_state,4,RS,5466,5.4967
+olist_customers_dataset,customer_state,5,PR,5045,5.0734
+olist_geolocation_dataset,geolocation_zip_code_prefix,1,24220,1146,0.1146
+olist_geolocation_dataset,geolocation_zip_code_prefix,2,24230,1102,0.1102
+olist_geolocation_dataset,geolocation_zip_code_prefix,3,38400,965,0.0965
+olist_geolocation_dataset,geolocation_zip_code_prefix,4,35500,907,0.0907
+olist_geolocation_dataset,geolocation_zip_code_prefix,5,11680,879,0.0879
+olist_geolocation_dataset,geolocation_lat,1,-27.102098999999946,314,0.0314
+olist_geolocation_dataset,geolocation_lat,2,-23.495901469908656,190,0.019
+olist_geolocation_dataset,geolocation_lat,3,-23.506049208479613,141,0.0141
+olist_geolocation_dataset,geolocation_lat,4,-23.490617505282753,127,0.0127
+olist_geolocation_dataset,geolocation_lat,5,-23.00551425914832,102,0.0102
+olist_geolocation_dataset,geolocation_lng,1,-48.62961349999995,314,0.0314
+olist_geolocation_dataset,geolocation_lng,2,-46.87468669635919,190,0.019
+olist_geolocation_dataset,geolocation_lng,3,-46.71737739541604,141,0.0141
+olist_geolocation_dataset,geolocation_lng,4,-46.86900366603934,127,0.0127
+olist_geolocation_dataset,geolocation_lng,5,-43.37596441256672,102,0.0102
+olist_geolocation_dataset,geolocation_city,1,sao paulo,135800,13.5778
+olist_geolocation_dataset,geolocation_city,2,rio de janeiro,62151,6.2141
+olist_geolocation_dataset,geolocation_city,3,belo horizonte,27805,2.78
+olist_geolocation_dataset,geolocation_city,4,são paulo,24918,2.4914
+olist_geolocation_dataset,geolocation_city,5,curitiba,16593,1.659
+olist_geolocation_dataset,geolocation_state,1,SP,404268,40.4202
+olist_geolocation_dataset,geolocation_state,2,MG,126336,12.6315
+olist_geolocation_dataset,geolocation_state,3,RJ,121169,12.1149
+olist_geolocation_dataset,geolocation_state,4,RS,61851,6.1841
+olist_geolocation_dataset,geolocation_state,5,PR,57859,5.785
+olist_order_items_dataset,order_id,1,8272b63d03f5f79c56e9e4120aec44ef,21,0.0186
+olist_order_items_dataset,order_id,2,1b15974a0141d54e36626dca3fdc731a,20,0.0178
+olist_order_items_dataset,order_id,3,ab14fdcfbe524636d65ee38360e22ce8,20,0.0178
+olist_order_items_dataset,order_id,4,428a2f660dc84138d969ccd69a0ab6d5,15,0.0133
+olist_order_items_dataset,order_id,5,9ef13efd6949e4573a18964dd1bbe7f5,15,0.0133
+olist_order_items_dataset,order_item_id,1,1,98666,87.5863
+olist_order_items_dataset,order_item_id,2,2,9803,8.7022
+olist_order_items_dataset,order_item_id,3,3,2287,2.0302
+olist_order_items_dataset,order_item_id,4,4,965,0.8566
+olist_order_items_dataset,order_item_id,5,5,460,0.4083
+olist_order_items_dataset,product_id,1,aca2eb7d00ea1a7b8ebd4e68314663af,527,0.4678
+olist_order_items_dataset,product_id,2,99a4788cb24856965c36a24e339b6058,488,0.4332
+olist_order_items_dataset,product_id,3,422879e10f46682990de24d770e7f83d,484,0.4296
+olist_order_items_dataset,product_id,4,389d119b48cf3043d311335e499d9c6b,392,0.348
+olist_order_items_dataset,product_id,5,368c6c730842d78016ad823897a372db,388,0.3444
+olist_order_items_dataset,seller_id,1,6560211a19b47992c3666cc44a7e94c0,2033,1.8047
+olist_order_items_dataset,seller_id,2,4a3ca9315b744ce9f8e9374361493884,1987,1.7639
+olist_order_items_dataset,seller_id,3,1f50f920176fa81dab994f9023523100,1931,1.7142
+olist_order_items_dataset,seller_id,4,cc419e0650a3c5ba77189a1882b7556a,1775,1.5757
+olist_order_items_dataset,seller_id,5,da8622b14eb17ae2831f4ac5b9dab84a,1551,1.3768
+olist_order_items_dataset,shipping_limit_date,1,2018-03-01 02:50:48,21,0.0186
+olist_order_items_dataset,shipping_limit_date,2,2017-07-21 18:25:23,21,0.0186
+olist_order_items_dataset,shipping_limit_date,3,2017-08-30 14:30:23,20,0.0178
+olist_order_items_dataset,shipping_limit_date,4,2017-11-30 10:30:51,15,0.0133
+olist_order_items_dataset,shipping_limit_date,5,2017-12-21 02:30:41,15,0.0133
+olist_order_items_dataset,price,1,59.9,2481,2.2024
+olist_order_items_dataset,price,2,69.9,1987,1.7639
+olist_order_items_dataset,price,3,49.9,1953,1.7337
+olist_order_items_dataset,price,4,89.9,1548,1.3742
+olist_order_items_dataset,price,5,99.9,1432,1.2712
+olist_order_items_dataset,freight_value,1,15.1,3707,3.2907
+olist_order_items_dataset,freight_value,2,7.78,2262,2.008
+olist_order_items_dataset,freight_value,3,14.1,1875,1.6644
+olist_order_items_dataset,freight_value,4,11.85,1846,1.6387
+olist_order_items_dataset,freight_value,5,18.23,1575,1.3981
+olist_order_payments_dataset,order_id,1,fa65dad1b0e818e3ccc5cb0e39231352,29,0.0279
+olist_order_payments_dataset,order_id,2,ccf804e764ed5650cd8759557269dc13,26,0.025
+olist_order_payments_dataset,order_id,3,285c2e15bebd4ac83635ccc563dc71f4,22,0.0212
+olist_order_payments_dataset,order_id,4,895ab968e7bb0d5659d16cd74cd1650c,21,0.0202
+olist_order_payments_dataset,order_id,5,ee9ca989fc93ba09a6eddc250ce01742,19,0.0183
+olist_order_payments_dataset,payment_sequential,1,1,99360,95.6433
+olist_order_payments_dataset,payment_sequential,2,2,3039,2.9253
+olist_order_payments_dataset,payment_sequential,3,3,581,0.5593
+olist_order_payments_dataset,payment_sequential,4,4,278,0.2676
+olist_order_payments_dataset,payment_sequential,5,5,170,0.1636
+olist_order_payments_dataset,payment_type,1,credit_card,76795,73.9224
+olist_order_payments_dataset,payment_type,2,boleto,19784,19.044
+olist_order_payments_dataset,payment_type,3,voucher,5775,5.559
+olist_order_payments_dataset,payment_type,4,debit_card,1529,1.4718
+olist_order_payments_dataset,payment_type,5,not_defined,3,0.0029
+olist_order_payments_dataset,payment_installments,1,1,52546,50.5804
+olist_order_payments_dataset,payment_installments,2,2,12413,11.9487
+olist_order_payments_dataset,payment_installments,3,3,10461,10.0697
+olist_order_payments_dataset,payment_installments,4,4,7098,6.8325
+olist_order_payments_dataset,payment_installments,5,10,5328,5.1287
+olist_order_payments_dataset,payment_value,1,50.0,324,0.3119
+olist_order_payments_dataset,payment_value,2,20.0,274,0.2638
+olist_order_payments_dataset,payment_value,3,100.0,255,0.2455
+olist_order_payments_dataset,payment_value,4,77.57,250,0.2406
+olist_order_payments_dataset,payment_value,5,35.0,165,0.1588
+olist_order_reviews_dataset,review_id,1,c444278834184f72b1484dfe47de7f97,3,0.003
+olist_order_reviews_dataset,review_id,2,308316408775d1600dad81bd3184556d,3,0.003
+olist_order_reviews_dataset,review_id,3,2d6ac45f859465b5c185274a1c929637,3,0.003
+olist_order_reviews_dataset,review_id,4,3415c9f764e478409e8e0660ae816dd2,3,0.003
+olist_order_reviews_dataset,review_id,5,4219a80ab469e3fc9901437b73da3f75,3,0.003
+olist_order_reviews_dataset,order_id,1,c88b1d1b157a9999ce368f218a407141,3,0.003
+olist_order_reviews_dataset,order_id,2,df56136b8031ecd28e200bb18e6ddb2e,3,0.003
+olist_order_reviews_dataset,order_id,3,03c939fd7fd3b38f8485a0f95798f1f6,3,0.003
+olist_order_reviews_dataset,order_id,4,8e17072ec97ce29f0e1f111e598b0c85,3,0.003
+olist_order_reviews_dataset,order_id,5,cf73e2cb1f4a9480ed70c154da3d954a,2,0.002
+olist_order_reviews_dataset,review_score,1,5,57328,57.7763
+olist_order_reviews_dataset,review_score,2,4,19142,19.2917
+olist_order_reviews_dataset,review_score,3,1,11424,11.5133
+olist_order_reviews_dataset,review_score,4,3,8179,8.243
+olist_order_reviews_dataset,review_score,5,2,3151,3.1756
+olist_order_reviews_dataset,review_comment_title,1,Recomendo,423,3.6566
+olist_order_reviews_dataset,review_comment_title,2,recomendo,345,2.9824
+olist_order_reviews_dataset,review_comment_title,3,Bom,293,2.5328
+olist_order_reviews_dataset,review_comment_title,4,super recomendo,270,2.334
+olist_order_reviews_dataset,review_comment_title,5,Excelente,248,2.1438
+olist_order_reviews_dataset,review_comment_message,1,Muito bom,230,0.5613
+olist_order_reviews_dataset,review_comment_message,2,Bom,189,0.4612
+olist_order_reviews_dataset,review_comment_message,3,muito bom,122,0.2977
+olist_order_reviews_dataset,review_comment_message,4,bom,107,0.2611
+olist_order_reviews_dataset,review_comment_message,5,Recomendo,100,0.244
+olist_order_reviews_dataset,review_creation_date,1,2017-12-19 00:00:00,463,0.4666
+olist_order_reviews_dataset,review_creation_date,2,2018-08-28 00:00:00,452,0.4555
+olist_order_reviews_dataset,review_creation_date,3,2017-12-20 00:00:00,440,0.4434
+olist_order_reviews_dataset,review_creation_date,4,2018-05-19 00:00:00,434,0.4374
+olist_order_reviews_dataset,review_creation_date,5,2018-05-15 00:00:00,425,0.4283
+olist_order_reviews_dataset,review_answer_timestamp,1,2017-06-15 23:21:05,4,0.004
+olist_order_reviews_dataset,review_answer_timestamp,2,2017-02-14 13:58:48,3,0.003
+olist_order_reviews_dataset,review_answer_timestamp,3,2017-09-11 09:58:09,3,0.003
+olist_order_reviews_dataset,review_answer_timestamp,4,2018-04-07 21:13:05,3,0.003
+olist_order_reviews_dataset,review_answer_timestamp,5,2018-07-31 23:11:57,3,0.003
+olist_orders_dataset,order_id,1,e481f51cbdc54678b7cc49136f2d6af7,1,0.001
+olist_orders_dataset,order_id,2,53cdb2fc8bc7dce0b6741e2150273451,1,0.001
+olist_orders_dataset,order_id,3,47770eb9100c2d0c44946d9cf07ec65d,1,0.001
+olist_orders_dataset,order_id,4,949d5b44dbf5de918fe9c16f97b45f8a,1,0.001
+olist_orders_dataset,order_id,5,ad21c59c0840e6cb83a9ceb5573f8159,1,0.001
+olist_orders_dataset,customer_id,1,9ef432eb6251297304e76186b10a928d,1,0.001
+olist_orders_dataset,customer_id,2,b0830fb4747a6c6d20dea0b8c802d7ef,1,0.001
+olist_orders_dataset,customer_id,3,41ce2a54c0b03bf3443c3d931a367089,1,0.001
+olist_orders_dataset,customer_id,4,f88197465ea7920adcdbec7375364d82,1,0.001
+olist_orders_dataset,customer_id,5,8ab97904e6daea8866dbdbc4fb7aad2c,1,0.001
+olist_orders_dataset,order_status,1,delivered,96478,97.0203
+olist_orders_dataset,order_status,2,shipped,1107,1.1132
+olist_orders_dataset,order_status,3,canceled,625,0.6285
+olist_orders_dataset,order_status,4,unavailable,609,0.6124
+olist_orders_dataset,order_status,5,invoiced,314,0.3158
+olist_orders_dataset,order_purchase_timestamp,1,2018-03-31 15:08:21,3,0.003
+olist_orders_dataset,order_purchase_timestamp,2,2017-11-20 10:59:08,3,0.003
+olist_orders_dataset,order_purchase_timestamp,3,2018-08-02 12:06:09,3,0.003
+olist_orders_dataset,order_purchase_timestamp,4,2018-08-02 12:05:26,3,0.003
+olist_orders_dataset,order_purchase_timestamp,5,2018-02-19 15:37:47,3,0.003
+olist_orders_dataset,order_approved_at,1,2018-02-27 04:31:10,9,0.0091
+olist_orders_dataset,order_approved_at,2,2017-11-07 07:30:38,7,0.0071
+olist_orders_dataset,order_approved_at,3,2018-02-06 05:31:52,7,0.0071
+olist_orders_dataset,order_approved_at,4,2018-07-05 16:33:01,7,0.0071
+olist_orders_dataset,order_approved_at,5,2017-11-07 07:30:29,7,0.0071
+olist_orders_dataset,order_delivered_carrier_date,1,2018-05-09 15:48:00,47,0.0481
+olist_orders_dataset,order_delivered_carrier_date,2,2018-05-10 18:29:00,32,0.0328
+olist_orders_dataset,order_delivered_carrier_date,3,2018-05-07 12:31:00,21,0.0215
+olist_orders_dataset,order_delivered_carrier_date,4,2018-07-24 16:07:00,16,0.0164
+olist_orders_dataset,order_delivered_carrier_date,5,2018-05-02 15:15:00,16,0.0164
+olist_orders_dataset,order_delivered_customer_date,1,2018-05-14 20:02:44,3,0.0031
+olist_orders_dataset,order_delivered_customer_date,2,2016-10-27 17:32:07,3,0.0031
+olist_orders_dataset,order_delivered_customer_date,3,2018-05-08 23:38:46,3,0.0031
+olist_orders_dataset,order_delivered_customer_date,4,2018-07-24 21:36:42,3,0.0031
+olist_orders_dataset,order_delivered_customer_date,5,2017-12-02 00:26:45,3,0.0031
+olist_orders_dataset,order_estimated_delivery_date,1,2017-12-20 00:00:00,522,0.5249
+olist_orders_dataset,order_estimated_delivery_date,2,2018-03-12 00:00:00,516,0.5189
+olist_orders_dataset,order_estimated_delivery_date,3,2018-03-13 00:00:00,513,0.5159
+olist_orders_dataset,order_estimated_delivery_date,4,2018-05-29 00:00:00,513,0.5159
+olist_orders_dataset,order_estimated_delivery_date,5,2018-02-14 00:00:00,507,0.5099
+olist_products_dataset,product_id,1,1e9e8ef04dbcff4541ed26657ea517e5,1,0.003
+olist_products_dataset,product_id,2,3aa071139cb16b67ca9e5dea641aaa2f,1,0.003
+olist_products_dataset,product_id,3,96bd76ec8810374ed1b65e291975717f,1,0.003
+olist_products_dataset,product_id,4,cef67bcfe19066a932b7673e239eb23d,1,0.003
+olist_products_dataset,product_id,5,9dc1a7de274444849c219cff195d0b71,1,0.003
+olist_products_dataset,product_category_name,1,cama_mesa_banho,3029,9.3658
+olist_products_dataset,product_category_name,2,esporte_lazer,2867,8.8649
+olist_products_dataset,product_category_name,3,moveis_decoracao,2657,8.2156
+olist_products_dataset,product_category_name,4,beleza_saude,2444,7.557
+olist_products_dataset,product_category_name,5,utilidades_domesticas,2335,7.2199
+olist_products_dataset,product_name_lenght,1,60.0,2182,6.7469
+olist_products_dataset,product_name_lenght,2,59.0,2025,6.2614
+olist_products_dataset,product_name_lenght,3,58.0,1887,5.8347
+olist_products_dataset,product_name_lenght,4,57.0,1719,5.3152
+olist_products_dataset,product_name_lenght,5,55.0,1683,5.2039
+olist_products_dataset,product_description_lenght,1,404.0,94,0.2907
+olist_products_dataset,product_description_lenght,2,729.0,86,0.2659
+olist_products_dataset,product_description_lenght,3,703.0,66,0.2041
+olist_products_dataset,product_description_lenght,4,651.0,66,0.2041
+olist_products_dataset,product_description_lenght,5,184.0,65,0.201
+olist_products_dataset,product_photos_qty,1,1.0,16489,50.9848
+olist_products_dataset,product_photos_qty,2,2.0,6263,19.3655
+olist_products_dataset,product_photos_qty,3,3.0,3860,11.9353
+olist_products_dataset,product_photos_qty,4,4.0,2428,7.5075
+olist_products_dataset,product_photos_qty,5,5.0,1484,4.5886
+olist_products_dataset,product_weight_g,1,200.0,2084,6.3249
+olist_products_dataset,product_weight_g,2,300.0,1561,4.7376
+olist_products_dataset,product_weight_g,3,150.0,1259,3.8211
+olist_products_dataset,product_weight_g,4,400.0,1206,3.6602
+olist_products_dataset,product_weight_g,5,100.0,1188,3.6056
+olist_products_dataset,product_length_cm,1,16.0,5520,16.7532
+olist_products_dataset,product_length_cm,2,20.0,2816,8.5465
+olist_products_dataset,product_length_cm,3,30.0,2029,6.158
+olist_products_dataset,product_length_cm,4,18.0,1502,4.5586
+olist_products_dataset,product_length_cm,5,25.0,1387,4.2095
+olist_products_dataset,product_height_cm,1,10.0,2548,7.7332
+olist_products_dataset,product_height_cm,2,15.0,2022,6.1368
+olist_products_dataset,product_height_cm,3,20.0,1991,6.0427
+olist_products_dataset,product_height_cm,4,16.0,1595,4.8408
+olist_products_dataset,product_height_cm,5,11.0,1551,4.7073
+olist_products_dataset,product_width_cm,1,11.0,3718,11.2841
+olist_products_dataset,product_width_cm,2,20.0,3053,9.2658
+olist_products_dataset,product_width_cm,3,16.0,2808,8.5223
+olist_products_dataset,product_width_cm,4,15.0,2393,7.2627
+olist_products_dataset,product_width_cm,5,30.0,1786,5.4205
+olist_sellers_dataset,seller_id,1,3442f8959a84dea7ee197c632cb2df15,1,0.0323
+olist_sellers_dataset,seller_id,2,d1b65fc7debc3361ea86b5f14c68d2e2,1,0.0323
+olist_sellers_dataset,seller_id,3,ce3ad9de960102d0677a81f5d0bb7b2d,1,0.0323
+olist_sellers_dataset,seller_id,4,c0f3eea2e14555b6faeea3dd58c1b1c3,1,0.0323
+olist_sellers_dataset,seller_id,5,51a04a8a6bdcb23deccc82b0b80742cf,1,0.0323
+olist_sellers_dataset,seller_zip_code_prefix,1,14940,49,1.5832
+olist_sellers_dataset,seller_zip_code_prefix,2,13660,10,0.3231
+olist_sellers_dataset,seller_zip_code_prefix,3,16200,9,0.2908
+olist_sellers_dataset,seller_zip_code_prefix,4,13920,9,0.2908
+olist_sellers_dataset,seller_zip_code_prefix,5,14020,8,0.2585
+olist_sellers_dataset,seller_city,1,sao paulo,694,22.4233
+olist_sellers_dataset,seller_city,2,curitiba,127,4.1034
+olist_sellers_dataset,seller_city,3,rio de janeiro,96,3.1018
+olist_sellers_dataset,seller_city,4,belo horizonte,68,2.1971
+olist_sellers_dataset,seller_city,5,ribeirao preto,52,1.6801
+olist_sellers_dataset,seller_state,1,SP,1849,59.7415
+olist_sellers_dataset,seller_state,2,PR,349,11.2763
+olist_sellers_dataset,seller_state,3,MG,244,7.8837
+olist_sellers_dataset,seller_state,4,SC,190,6.1389
+olist_sellers_dataset,seller_state,5,RJ,171,5.525
+product_category_name_translation,product_category_name,1,beleza_saude,1,1.4085
+product_category_name_translation,product_category_name,2,informatica_acessorios,1,1.4085
+product_category_name_translation,product_category_name,3,automotivo,1,1.4085
+product_category_name_translation,product_category_name,4,cama_mesa_banho,1,1.4085
+product_category_name_translation,product_category_name,5,moveis_decoracao,1,1.4085
+product_category_name_translation,product_category_name_english,1,health_beauty,1,1.4085
+product_category_name_translation,product_category_name_english,2,computers_accessories,1,1.4085
+product_category_name_translation,product_category_name_english,3,auto,1,1.4085
+product_category_name_translation,product_category_name_english,4,bed_bath_table,1,1.4085
+product_category_name_translation,product_category_name_english,5,furniture_decor,1,1.4085

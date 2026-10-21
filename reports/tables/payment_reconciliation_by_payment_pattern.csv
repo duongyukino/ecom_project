@@ -1,0 +1,4 @@
+payment_types,orders,total_absolute_difference_brl,avg_absolute_difference_brl,median_absolute_difference_brl,orders_with_multiple_payment_rows,orders_with_installments
+credit_card,237,3193.86,13.48,8.08,6,233
+debit_card,7,51.95,7.42,3.9,0,0
+"credit_card, voucher",5,16.52,3.3,1.8,5,3

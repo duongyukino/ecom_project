@@ -1,0 +1,14 @@
+table,column,null_count,null_pct,classification,interpretation
+olist_order_reviews_dataset,review_comment_title,87656,88.3415,structurally_optional,Khách hàng không bắt buộc nhập nội dung review
+olist_order_reviews_dataset,review_comment_message,58247,58.7025,structurally_optional,Khách hàng không bắt buộc nhập nội dung review
+olist_orders_dataset,order_approved_at,160,0.1609,status_dependent,Ngày giao thiếu có thể hợp lệ với đơn chưa giao/hủy; cần đối chiếu order_status
+olist_orders_dataset,order_delivered_carrier_date,1783,1.793,status_dependent,Ngày giao thiếu có thể hợp lệ với đơn chưa giao/hủy; cần đối chiếu order_status
+olist_orders_dataset,order_delivered_customer_date,2965,2.9817,status_dependent,Ngày giao thiếu có thể hợp lệ với đơn chưa giao/hủy; cần đối chiếu order_status
+olist_products_dataset,product_category_name,610,1.8512,clustered_missing,Các thuộc tính mô tả sản phẩm có thể cùng thiếu theo cụm
+olist_products_dataset,product_name_lenght,610,1.8512,clustered_missing,Các thuộc tính mô tả sản phẩm có thể cùng thiếu theo cụm
+olist_products_dataset,product_description_lenght,610,1.8512,clustered_missing,Các thuộc tính mô tả sản phẩm có thể cùng thiếu theo cụm
+olist_products_dataset,product_photos_qty,610,1.8512,clustered_missing,Các thuộc tính mô tả sản phẩm có thể cùng thiếu theo cụm
+olist_products_dataset,product_weight_g,2,0.0061,needs_review,Thiếu chưa phân loại; cần kiểm tra nghiệp vụ
+olist_products_dataset,product_length_cm,2,0.0061,needs_review,Thiếu chưa phân loại; cần kiểm tra nghiệp vụ
+olist_products_dataset,product_height_cm,2,0.0061,needs_review,Thiếu chưa phân loại; cần kiểm tra nghiệp vụ
+olist_products_dataset,product_width_cm,2,0.0061,needs_review,Thiếu chưa phân loại; cần kiểm tra nghiệp vụ

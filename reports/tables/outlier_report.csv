@@ -1,0 +1,17 @@
+table,column,method,lower_bound,upper_bound,outlier_count,outlier_pct,median,mad,robust_z_abs_gt_3_5,log1p_robust_z_abs_gt_3_5,robust_z_transform,handling
+olist_geolocation_dataset,geolocation_lat,IQR 1.5x,-29.039433341587838,-14.543732538367763,168240,16.8213,-22.91937749486411,1.1132130850930153,218039,218039,raw,flag only; do not delete valid long-tail records
+olist_geolocation_dataset,geolocation_lng,IQR 1.5x,-55.78136724709639,-36.559513736244405,42348,4.2341,-46.63787866960149,2.589760264102658,5816,5816,raw,flag only; do not delete valid long-tail records
+olist_order_items_dataset,order_item_id,IQR 1.5x,1.0,1.0,13984,12.4137,1.0,0.0,0,0,log1p,flag only; do not delete valid long-tail records
+olist_order_items_dataset,price,IQR 1.5x,-102.6,277.4,8427,7.4807,74.99,42.089999999999996,7714,221,log1p,flag only; do not delete valid long-tail records
+olist_order_items_dataset,freight_value,IQR 1.5x,0.9750000000000032,33.254999999999995,12134,10.7714,16.26,3.610000000000001,10284,4804,log1p,flag only; do not delete valid long-tail records
+olist_order_payments_dataset,payment_sequential,IQR 1.5x,1.0,1.0,4526,4.3567,1.0,0.0,0,0,log1p,flag only; do not delete valid long-tail records
+olist_order_payments_dataset,payment_installments,IQR 1.5x,-3.5,8.5,6313,6.0769,1.0,0.0,0,0,log1p,flag only; do not delete valid long-tail records
+olist_order_payments_dataset,payment_value,IQR 1.5x,-115.78125000000003,344.40875000000005,7981,7.6825,100.0,51.550000000000004,7088,1094,log1p,flag only; do not delete valid long-tail records
+olist_order_reviews_dataset,review_score,IQR 1.5x,2.5,6.5,14575,14.689,5.0,0.0,0,0,raw,flag only; do not delete valid long-tail records
+olist_products_dataset,product_name_lenght,IQR 1.5x,19.5,79.5,290,0.8967,51.0,7.0,67,67,raw,flag only; do not delete valid long-tail records
+olist_products_dataset,product_description_lenght,IQR 1.5x,-610.5,1921.5,2078,6.4253,595.0,293.0,1472,26,log1p,flag only; do not delete valid long-tail records
+olist_products_dataset,product_photos_qty,IQR 1.5x,-2.0,6.0,849,2.6252,1.0,0.0,0,0,log1p,flag only; do not delete valid long-tail records
+olist_products_dataset,product_weight_g,IQR 1.5x,-2100.0,4300.0,4551,13.8123,700.0,500.0,5469,9,log1p,flag only; do not delete valid long-tail records
+olist_products_dataset,product_length_cm,IQR 1.5x,-12.0,68.0,1380,4.1883,25.0,8.0,1503,0,log1p,flag only; do not delete valid long-tail records
+olist_products_dataset,product_height_cm,IQR 1.5x,-11.5,40.5,1892,5.7422,13.0,6.0,1599,0,log1p,flag only; do not delete valid long-tail records
+olist_products_dataset,product_width_cm,IQR 1.5x,-7.5,52.5,912,2.7679,20.0,6.0,994,0,log1p,flag only; do not delete valid long-tail records

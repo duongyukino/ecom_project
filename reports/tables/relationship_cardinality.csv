@@ -1,0 +1,10 @@
+child_table,child_key,parent_table,parent_key,child_rows,parent_rows,orphan_rows,rows_per_parent_mean,rows_per_parent_median,max_rows_per_parent,relationship
+olist_orders_dataset,customer_id,olist_customers_dataset,customer_id,99441,99441,0,1.0,1.0,1,1-to-many
+olist_order_items_dataset,order_id,olist_orders_dataset,order_id,112650,99441,0,1.1417,1.0,21,1-to-many
+olist_order_items_dataset,product_id,olist_products_dataset,product_id,112650,32951,0,3.4187,1.0,527,1-to-many
+olist_order_items_dataset,seller_id,olist_sellers_dataset,seller_id,112650,3095,0,36.3974,8.0,2033,1-to-many
+olist_order_payments_dataset,order_id,olist_orders_dataset,order_id,103886,99441,0,1.0447,1.0,29,1-to-many
+olist_order_reviews_dataset,order_id,olist_orders_dataset,order_id,99224,99441,0,1.0056,1.0,3,1-to-many
+olist_order_items_dataset,order_id,olist_orders_dataset,order_id,112650,99441,0,1.1417,1.0,21,1-to-many; cardinality distribution shown
+olist_order_payments_dataset,order_id,olist_orders_dataset,order_id,103886,99441,0,1.0447,1.0,29,1-to-many; cardinality distribution shown
+olist_order_reviews_dataset,order_id,olist_orders_dataset,order_id,99224,99441,0,1.0056,1.0,3,1-to-many; cardinality distribution shown

@@ -1,0 +1,5 @@
+anomaly,table,rows,pct,severity
+freight > 3x price,olist_order_items_dataset,146,0.1296,review
+order has >= 20 items,olist_order_items_dataset,3,0.003,review
+delivery duration < 0 or > 200 days,olist_orders_dataset,2,0.002,review
+daily order volume robust z > 3.5,olist_orders_dataset,2,0.3155,review

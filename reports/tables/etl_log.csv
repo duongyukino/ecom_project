@@ -1,0 +1,10 @@
+table,source_rows,output_rows,exact_duplicates_removed,source_columns,output_columns,nulls_before,nulls_after,action
+olist_customers_dataset,99441,99441,0,5,5,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_geolocation_dataset,1000163,738332,261831,5,5,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_order_items_dataset,112650,112650,0,7,7,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_order_payments_dataset,103886,103886,0,5,5,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_order_reviews_dataset,99224,99224,0,7,7,145903,145903,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_orders_dataset,99441,99441,0,8,8,4908,4908,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_products_dataset,32951,32951,0,9,9,2448,2448,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+olist_sellers_dataset,3095,3095,0,4,4,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows
+product_category_name_translation,71,71,0,2,2,0,0,trim text; standardize state/city/category/codes; parse timestamps; remove exact duplicate rows

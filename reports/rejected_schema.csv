@@ -1,0 +1,12 @@
+column_name,dtype,null_count,null_pct
+geolocation_zip_code_prefix,string,0,0.0
+geolocation_lat,float64,0,0.0
+geolocation_lng,float64,0,0.0
+geolocation_city,str,0,0.0
+geolocation_state,str,0,0.0
+_source_file,str,0,0.0
+_source_row,int64,0,0.0
+reject_reason,str,0,0.0
+reason,str,0,0.0
+reject_table,str,0,0.0
+rule_id,str,0,0.0

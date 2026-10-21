@@ -1,0 +1,61 @@
+rule_id,table,column,rule,severity,violations,violation_pct,description,action
+REQUIRED_olist_customers_dataset_customer_id,olist_customers_dataset,customer_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_customers_dataset_customer_unique_id,olist_customers_dataset,customer_unique_id,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_geolocation_dataset_geolocation_zip_code_prefix,olist_geolocation_dataset,geolocation_zip_code_prefix,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_geolocation_dataset_geolocation_lat,olist_geolocation_dataset,geolocation_lat,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_geolocation_dataset_geolocation_lng,olist_geolocation_dataset,geolocation_lng,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_order_items_dataset_order_id,olist_order_items_dataset,order_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_items_dataset_order_item_id,olist_order_items_dataset,order_item_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_items_dataset_product_id,olist_order_items_dataset,product_id,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_order_items_dataset_seller_id,olist_order_items_dataset,seller_id,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_order_items_dataset_price,olist_order_items_dataset,price,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_order_items_dataset_freight_value,olist_order_items_dataset,freight_value,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+PRICE_POSITIVE,olist_order_items_dataset,price,Giá item phải lớn hơn 0,warning,0,0.0,Giá item phải lớn hơn 0,flag; keep source record
+FREIGHT_NONNEGATIVE,olist_order_items_dataset,freight_value,Phí vận chuyển không âm,warning,0,0.0,Phí vận chuyển không âm,flag; keep source record
+REQUIRED_olist_order_payments_dataset_order_id,olist_order_payments_dataset,order_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_payments_dataset_payment_sequential,olist_order_payments_dataset,payment_sequential,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_payments_dataset_payment_type,olist_order_payments_dataset,payment_type,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_order_payments_dataset_payment_value,olist_order_payments_dataset,payment_value,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+PAYMENT_NONNEGATIVE,olist_order_payments_dataset,payment_value,Giá trị thanh toán không âm,warning,0,0.0,Giá trị thanh toán không âm,flag; keep source record
+INSTALLMENTS_POSITIVE,olist_order_payments_dataset,payment_installments,Số kỳ thanh toán tối thiểu là 1,warning,2,0.0019,Số kỳ thanh toán tối thiểu là 1,flag; keep source record
+PAYMENT_TYPE_DEFINED,olist_order_payments_dataset,payment_type,not_defined là giá trị cần rà soát,warning,3,0.0029,not_defined là giá trị cần rà soát,flag; keep source record
+REQUIRED_olist_order_reviews_dataset_review_id,olist_order_reviews_dataset,review_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_reviews_dataset_order_id,olist_order_reviews_dataset,order_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_order_reviews_dataset_review_score,olist_order_reviews_dataset,review_score,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REVIEW_SCORE_RANGE,olist_order_reviews_dataset,review_score,Điểm review nằm trong khoảng 1 đến 5,warning,0,0.0,Điểm review nằm trong khoảng 1 đến 5,flag; keep source record
+REQUIRED_olist_orders_dataset_order_id,olist_orders_dataset,order_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_olist_orders_dataset_customer_id,olist_orders_dataset,customer_id,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_orders_dataset_order_status,olist_orders_dataset,order_status,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_orders_dataset_order_purchase_timestamp,olist_orders_dataset,order_purchase_timestamp,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+REQUIRED_olist_products_dataset_product_id,olist_products_dataset,product_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+PRODUCT_WEIGHT_POSITIVE,olist_products_dataset,product_weight_g,Khối lượng dương; null được phân loại riêng là missing,warning,4,0.0121,Khối lượng dương; null được phân loại riêng là missing,flag; keep source record
+REQUIRED_olist_sellers_dataset_seller_id,olist_sellers_dataset,seller_id,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_product_category_name_translation_product_category_name,product_category_name_translation,product_category_name,cột bắt buộc tồn tại và không null,error,0,0.0,Null trong trường bắt buộc,reject row when key field is missing
+REQUIRED_product_category_name_translation_product_category_name_english,product_category_name_translation,product_category_name_english,cột bắt buộc tồn tại và không null,warning,0,0.0,Null trong trường bắt buộc,flag null; retain row
+PRIMARY_KEY_UNIQUE_olist_customers_dataset,olist_customers_dataset,customer_id,primary key duy nhất,error,0,0.0,PK=['customer_id'],reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_orders_dataset,olist_orders_dataset,order_id,primary key duy nhất,error,0,0.0,PK=['order_id'],reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_order_items_dataset,olist_order_items_dataset,"order_id,order_item_id",primary key duy nhất,error,0,0.0,"PK=['order_id', 'order_item_id']",reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_order_payments_dataset,olist_order_payments_dataset,"order_id,payment_sequential",primary key duy nhất,error,0,0.0,"PK=['order_id', 'payment_sequential']",reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_order_reviews_dataset,olist_order_reviews_dataset,"review_id,order_id",primary key duy nhất,error,0,0.0,"PK=['review_id', 'order_id']",reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_products_dataset,olist_products_dataset,product_id,primary key duy nhất,error,0,0.0,PK=['product_id'],reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_olist_sellers_dataset,olist_sellers_dataset,seller_id,primary key duy nhất,error,0,0.0,PK=['seller_id'],reject subsequent rows with duplicated primary key
+PRIMARY_KEY_UNIQUE_product_category_name_translation,product_category_name_translation,product_category_name,primary key duy nhất,error,0,0.0,PK=['product_category_name'],reject subsequent rows with duplicated primary key
+FK_olist_orders_dataset_customer_id_olist_customers_dataset_customer_id,olist_orders_dataset,customer_id,FK olist_orders_dataset.customer_id -> olist_customers_dataset.customer_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+FK_olist_order_items_dataset_order_id_olist_orders_dataset_order_id,olist_order_items_dataset,order_id,FK olist_order_items_dataset.order_id -> olist_orders_dataset.order_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+FK_olist_order_items_dataset_product_id_olist_products_dataset_product_id,olist_order_items_dataset,product_id,FK olist_order_items_dataset.product_id -> olist_products_dataset.product_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+FK_olist_order_items_dataset_seller_id_olist_sellers_dataset_seller_id,olist_order_items_dataset,seller_id,FK olist_order_items_dataset.seller_id -> olist_sellers_dataset.seller_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+FK_olist_order_payments_dataset_order_id_olist_orders_dataset_order_id,olist_order_payments_dataset,order_id,FK olist_order_payments_dataset.order_id -> olist_orders_dataset.order_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+FK_olist_order_reviews_dataset_order_id_olist_orders_dataset_order_id,olist_order_reviews_dataset,order_id,FK olist_order_reviews_dataset.order_id -> olist_orders_dataset.order_id,warning,0,0.0,Bản ghi mồ côi,flag; preserve for audit
+ALLOWED_olist_orders_dataset_order_status,olist_orders_dataset,order_status,giá trị thuộc tập cho phép,warning,0,0.0,"Allowed=['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'canceled', 'unavailable']",flag; do not silently remap
+ALLOWED_olist_order_payments_dataset_payment_type,olist_order_payments_dataset,payment_type,giá trị thuộc tập cho phép,warning,0,0.0,"Allowed=['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']",flag; do not silently remap
+STATE_BRAZIL_27_olist_customers_dataset,olist_customers_dataset,customer_state,state code thuộc 27 đơn vị liên bang Brazil,warning,0,0.0,Brazil states + DF,flag for review
+STATE_BRAZIL_27_olist_sellers_dataset,olist_sellers_dataset,seller_state,state code thuộc 27 đơn vị liên bang Brazil,warning,0,0.0,Brazil states + DF,flag for review
+STATE_BRAZIL_27_olist_geolocation_dataset,olist_geolocation_dataset,geolocation_state,state code thuộc 27 đơn vị liên bang Brazil,warning,0,0.0,Brazil states + DF,flag for review
+TIME_order_approved_at_AFTER_order_purchase_timestamp,olist_orders_dataset,order_approved_at,order_approved_at >= order_purchase_timestamp,warning,0,0.0,Thứ tự mốc thời gian,flag; retain row
+TIME_order_delivered_carrier_date_AFTER_order_approved_at,olist_orders_dataset,order_delivered_carrier_date,order_delivered_carrier_date >= order_approved_at,warning,1359,1.3666,Thứ tự mốc thời gian,flag; retain row
+TIME_order_delivered_customer_date_AFTER_order_delivered_carrier_date,olist_orders_dataset,order_delivered_customer_date,order_delivered_customer_date >= order_delivered_carrier_date,warning,23,0.0231,Thứ tự mốc thời gian,flag; retain row
+DELIVERED_HAS_DELIVERY_DATE,olist_orders_dataset,order_delivered_customer_date,delivered có ngày giao khách,warning,8,0.008,Null ngày giao tùy trạng thái đơn,classify missing as status-dependent; do not impute
+CANCELED_NO_DELIVERY_DATE,olist_orders_dataset,order_delivered_customer_date,canceled không có ngày giao khách,warning,6,0.006,Status và timestamp cần rà soát,flag; preserve source
+REVIEW_ANSWER_AFTER_CREATION,olist_order_reviews_dataset,review_answer_timestamp,answer timestamp >= creation timestamp,warning,0,0.0,Thứ tự timestamp review,flag; retain row
+PAYMENT_RECONCILIATION_DIFF_GT_1,orders,payment_value vs price+freight,payment tổng xấp xỉ item price + freight (tol=1 BRL),warning,249,0.2504,Đối soát cấp order sau làm tròn đến cent; chênh lệch giữ để điều tra nghiệp vụ,flag; preserve reconciliation measure
+GEO_BRAZIL_BBOX,olist_geolocation_dataset,geolocation_lat/geolocation_lng,tọa độ nằm trong bbox gần đúng Brazil,warning,42,0.0042,"Kiểm tra địa lý gần đúng, không phải biên giới pháp lý",flag; do not reject based on bbox alone

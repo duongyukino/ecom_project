@@ -1,0 +1,19 @@
+table,level,key,duplicate_rows,distinct_keys
+olist_customers_dataset,full_row,all business columns,0,99441
+olist_customers_dataset,primary_key,customer_id,0,99441
+olist_customers_dataset,business_near_duplicate,customer_unique_id,3345,96096
+olist_geolocation_dataset,full_row,all business columns,261831,738332
+olist_order_items_dataset,full_row,all business columns,0,112650
+olist_order_items_dataset,primary_key,order_id+order_item_id,0,112650
+olist_order_payments_dataset,full_row,all business columns,0,103886
+olist_order_payments_dataset,primary_key,order_id+payment_sequential,0,103886
+olist_order_reviews_dataset,full_row,all business columns,0,99224
+olist_order_reviews_dataset,primary_key,review_id+order_id,0,99224
+olist_orders_dataset,full_row,all business columns,0,99441
+olist_orders_dataset,primary_key,order_id,0,99441
+olist_products_dataset,full_row,all business columns,0,32951
+olist_products_dataset,primary_key,product_id,0,32951
+olist_sellers_dataset,full_row,all business columns,0,3095
+olist_sellers_dataset,primary_key,seller_id,0,3095
+product_category_name_translation,full_row,all business columns,0,71
+product_category_name_translation,primary_key,product_category_name,0,71

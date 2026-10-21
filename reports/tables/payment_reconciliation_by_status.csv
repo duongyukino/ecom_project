@@ -1,0 +1,4 @@
+order_status,orders,total_absolute_difference_brl,net_difference_brl,avg_absolute_difference_brl,median_absolute_difference_brl,paid_over_expected_orders,paid_under_expected_orders
+delivered,246,3224.33,2829.19,13.11,7.91,229,17
+canceled,2,32.01,32.01,16.01,16.01,2,0
+shipped,1,5.99,5.99,5.99,5.99,1,0

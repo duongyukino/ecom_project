@@ -1,0 +1,10 @@
+flowchart LR
+    Raw[Raw CSV - read only] --> Extract[Extract + schema]
+    Extract --> Staging[Staging Parquet]
+    Staging --> Validate[Validate: schema, keys, rules]
+    Validate -->|valid| Clean[Clean + Standardize]
+    Validate -->|reject with rule_id/reason| Rejected[data/rejected]
+    Clean --> Parquet[data/clean Parquet]
+    Parquet --> DuckDB[DuckDB DWH]
+    DuckDB --> Reports[Quality checks + analytics]
+    Staging --> EDA[EDA + Issue Log]

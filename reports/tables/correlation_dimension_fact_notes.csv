@@ -1,0 +1,4 @@
+dimension,fact,measure,value,note
+customer_state,orders,Pearson correlation across state-level aggregates with state order,,Nominal states have no numeric ordering; compare grouped metrics instead.
+customer_state,revenue,Pearson correlation across state-level aggregates with state order,,Nominal states have no numeric ordering; compare grouped metrics instead.
+customer_state,avg_order_value,Pearson correlation across state-level aggregates with state order,,Nominal states have no numeric ordering; compare grouped metrics instead.

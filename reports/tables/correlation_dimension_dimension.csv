@@ -1,0 +1,5 @@
+dimension_1,dimension_2,measure,value,n,chi_square_p_value
+customer_state,seller_state,bias-corrected Cramer's V,0.05355850136646308,117604,0.0
+product_category_name_english,payment_type,bias-corrected Cramer's V,0.059852644811410366,115878,4.756837881496482e-185
+product_category_name_english,customer_state,bias-corrected Cramer's V,0.036730311320586816,115881,0.0
+product_category_name_english,seller_state,bias-corrected Cramer's V,0.17677664673728943,115881,0.0

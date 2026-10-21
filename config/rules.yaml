@@ -1,0 +1,94 @@
+dataset: Brazilian E-Commerce Public Dataset by Olist
+primary_keys:
+  olist_customers_dataset: [customer_id]
+  olist_orders_dataset: [order_id]
+  olist_order_items_dataset: [order_id, order_item_id]
+  olist_order_payments_dataset: [order_id, payment_sequential]
+  olist_order_reviews_dataset: [review_id, order_id]
+  olist_products_dataset: [product_id]
+  olist_sellers_dataset: [seller_id]
+  product_category_name_translation: [product_category_name]
+  olist_geolocation_dataset: []
+foreign_keys:
+  - [olist_orders_dataset, customer_id, olist_customers_dataset, customer_id]
+  - [olist_order_items_dataset, order_id, olist_orders_dataset, order_id]
+  - [olist_order_items_dataset, product_id, olist_products_dataset, product_id]
+  - [olist_order_items_dataset, seller_id, olist_sellers_dataset, seller_id]
+  - [olist_order_payments_dataset, order_id, olist_orders_dataset, order_id]
+  - [olist_order_reviews_dataset, order_id, olist_orders_dataset, order_id]
+required_columns:
+  olist_customers_dataset: [customer_id, customer_unique_id]
+  olist_orders_dataset: [order_id, customer_id, order_status, order_purchase_timestamp]
+  olist_order_items_dataset: [order_id, order_item_id, product_id, seller_id, price, freight_value]
+  olist_order_payments_dataset: [order_id, payment_sequential, payment_type, payment_value]
+  olist_order_reviews_dataset: [review_id, order_id, review_score]
+  olist_products_dataset: [product_id]
+  olist_sellers_dataset: [seller_id]
+  olist_geolocation_dataset: [geolocation_zip_code_prefix, geolocation_lat, geolocation_lng]
+  product_category_name_translation: [product_category_name, product_category_name_english]
+date_columns:
+  olist_orders_dataset: [order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date]
+  olist_order_items_dataset: [shipping_limit_date]
+  olist_order_reviews_dataset: [review_creation_date, review_answer_timestamp]
+identifier_columns:
+  olist_customers_dataset: [customer_id, customer_unique_id]
+  olist_orders_dataset: [order_id, customer_id]
+  olist_order_items_dataset: [order_id, product_id, seller_id]
+  olist_order_payments_dataset: [order_id]
+  olist_order_reviews_dataset: [review_id, order_id]
+  olist_products_dataset: [product_id]
+  olist_sellers_dataset: [seller_id]
+business_rules:
+  - id: PRICE_POSITIVE
+    table: olist_order_items_dataset
+    column: price
+    operator: gt
+    value: 0
+    severity: warning
+    description: Giá item phải lớn hơn 0
+  - id: FREIGHT_NONNEGATIVE
+    table: olist_order_items_dataset
+    column: freight_value
+    operator: ge
+    value: 0
+    severity: warning
+    description: Phí vận chuyển không âm
+  - id: PAYMENT_NONNEGATIVE
+    table: olist_order_payments_dataset
+    column: payment_value
+    operator: ge
+    value: 0
+    severity: warning
+    description: Giá trị thanh toán không âm
+  - id: INSTALLMENTS_POSITIVE
+    table: olist_order_payments_dataset
+    column: payment_installments
+    operator: ge
+    value: 1
+    severity: warning
+    description: Số kỳ thanh toán tối thiểu là 1
+  - id: REVIEW_SCORE_RANGE
+    table: olist_order_reviews_dataset
+    column: review_score
+    operator: between
+    value: [1, 5]
+    severity: warning
+    description: Điểm review nằm trong khoảng 1 đến 5
+  - id: PRODUCT_WEIGHT_POSITIVE
+    table: olist_products_dataset
+    column: product_weight_g
+    operator: gt
+    value: 0
+    severity: warning
+    description: Khối lượng dương; null được phân loại riêng là missing
+  - id: PAYMENT_TYPE_DEFINED
+    table: olist_order_payments_dataset
+    column: payment_type
+    operator: not_equals
+    value: not_defined
+    severity: warning
+    description: not_defined là giá trị cần rà soát
+allowed_values:
+  olist_orders_dataset.order_status: [created, approved, invoiced, processing, shipped, delivered, canceled, unavailable]
+  olist_order_payments_dataset.payment_type: [credit_card, boleto, voucher, debit_card, not_defined]
+brazil_state_codes: [AC, AL, AP, AM, BA, CE, DF, ES, GO, MA, MT, MS, MG, PA, PB, PR, PE, PI, RJ, RN, RS, RO, RR, SC, SP, SE, TO]
