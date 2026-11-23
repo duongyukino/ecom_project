@@ -1,23 +1,31 @@
 {
   "dataset": "Brazilian E-Commerce Public Dataset by Olist",
-  "tables_loaded": [
-    "fact_order_items",
-    "fact_orders",
+  "staging_tables_loaded": [
     "olist_customers_dataset",
+    "olist_sellers_dataset",
+    "olist_products_dataset",
+    "product_category_name_translation",
     "olist_geolocation_dataset",
+    "olist_orders_dataset",
     "olist_order_items_dataset",
     "olist_order_payments_dataset",
-    "olist_order_reviews_dataset",
-    "olist_orders_dataset",
-    "olist_products_dataset",
-    "olist_sellers_dataset",
-    "product_category_name_translation"
+    "olist_order_reviews_dataset"
   ],
-  "clean_directory": "/Users/havanduong/ecom_project/data/clean",
+  "dw_tables_loaded": [
+    "dim_date",
+    "dim_geolocation",
+    "dim_customer",
+    "dim_seller",
+    "dim_product",
+    "fact_orders",
+    "fact_order_items"
+  ],
+  "staging_directory": "/Users/havanduong/ecom_project/data/staging",
+  "powerbi_export_directory": "/Users/havanduong/ecom_project/powerbi/exports",
   "rejected_rows": 261831,
   "rejected_path": "data/rejected/rejected_records.parquet",
-  "run_seconds_before_eda": 7.85,
+  "run_seconds_before_eda": 164.81,
   "python": "3.14.5",
   "pandas": "3.0.6",
-  "output_formats": ".parquet if pyarrow is installed, otherwise .csv fallback"
+  "warehouse_engine": "PostgreSQL"
 }
