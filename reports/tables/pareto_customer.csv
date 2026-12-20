@@ -1,4 +1,4 @@
-customer_unique_id,revenue,orders,items,revenue_share_pct,cumulative_revenue_pct,cumulative_entity_pct,at_or_before_80pct
+﻿customer_unique_id,revenue,orders,items,revenue_share_pct,cumulative_revenue_pct,cumulative_entity_pct,at_or_before_80pct
 0a0a92112bd4c708ca5fde585afaa872,13440.0,1,8,0.09888428726247436,0.09888428726247436,0.0010479983232026828,True
 da122df9eeddfedc1dc1f5349a1a690c,7388.0,2,2,0.05435692814696135,0.15324121540943572,0.0020959966464053656,True
 763c8b1c9c68a0229c42c9fc6f662b93,7160.0,1,4,0.052679426845187234,0.20592064225462295,0.0031439949696080486,True

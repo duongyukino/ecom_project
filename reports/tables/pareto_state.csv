@@ -1,4 +1,4 @@
-customer_state,revenue,orders,items,revenue_share_pct,cumulative_revenue_pct,cumulative_entity_pct,at_or_before_80pct
+﻿customer_state,revenue,orders,items,revenue_share_pct,cumulative_revenue_pct,cumulative_entity_pct,at_or_before_80pct
 SP,5202955.05,41375,47449,38.280543287049234,38.280543287049234,3.7037037037037037,True
 RJ,1824092.67,12762,14579,13.42069223018258,51.701235517231815,7.407407407407407,True
 MG,1585308.03,11544,13129,11.6638433510437,63.36507886827552,11.11111111111111,True

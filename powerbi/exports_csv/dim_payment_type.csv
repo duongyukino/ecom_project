@@ -1,0 +1,7 @@
+﻿payment_type_key,payment_type,payment_group,allow_installment
+-1,unknown,Chưa xác định,0
+1,credit_card,Thẻ tín dụng,1
+2,boleto,Hóa đơn / Tiền mặt,0
+3,voucher,Phiếu giảm giá,0
+4,debit_card,Thẻ ghi nợ,0
+5,not_defined,Chưa xác định,0

@@ -13,17 +13,50 @@ import matplotlib.pyplot as plt
 from scipy.stats import chi2_contingency, kruskal
 
 from src.utils import FIGURES_DIR, TABLES_DIR, load_rules
+from src.standardize import EXTRA_CATEGORY_MAP, _map_category_group
 
 
 def save(df: pd.DataFrame, name: str) -> None:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(TABLES_DIR / f"{name}.csv", index=False)
+    df.to_csv(TABLES_DIR / f"{name}.csv", index=False, encoding="utf-8-sig")
 
 
 def translated_products(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     products = tables["olist_products_dataset"].copy()
-    if "product_category_name_english" not in products and "product_category_name_translation" in tables:
-        products = products.merge(tables["product_category_name_translation"], on="product_category_name", how="left", validate="m:1")
+    products["product_category_name"] = (
+        products["product_category_name"]
+        .astype("string")
+        .str.strip()
+        .str.lower()
+        .fillna("unknown")
+    )
+    if "product_category_name_english" not in products:
+        if "product_category_name_translation" in tables:
+            trans = tables["product_category_name_translation"][
+                ["product_category_name", "product_category_name_english"]
+            ].copy()
+            trans["product_category_name"] = (
+                trans["product_category_name"].astype("string").str.strip().str.lower()
+            )
+            trans["product_category_name_english"] = (
+                trans["product_category_name_english"].astype("string").str.strip().str.lower()
+            )
+            trans = trans.drop_duplicates("product_category_name")
+            products = products.merge(trans, on="product_category_name", how="left", validate="m:1")
+        else:
+            products["product_category_name_english"] = pd.Series(
+                pd.NA, index=products.index, dtype="string"
+            )
+
+    products["product_category_name_english"] = (
+        products["product_category_name_english"]
+        .astype("string")
+        .str.strip()
+        .str.lower()
+        .fillna(products["product_category_name"].map(EXTRA_CATEGORY_MAP))
+        .fillna(products["product_category_name"])
+    )
+    products["category_group"] = products["product_category_name_english"].map(_map_category_group)
     return products
 
 
@@ -235,32 +268,51 @@ def distributions(tables:dict[str,pd.DataFrame])->None:
     fig,ax=plt.subplots(figsize=(5,3.5)); score.plot.bar(ax=ax,color="#E15759"); ax.set_title("Review score distribution"); ax.set_xlabel("Score"); ax.set_ylabel("Reviews"); fig.tight_layout(); fig.savefig(FIGURES_DIR/"review_score_distribution.png"); plt.close(fig)
 
 
-def pareto(tables:dict[str,pd.DataFrame])->None:
-    products=translated_products(tables)
-    items=tables["olist_order_items_dataset"].merge(products[["product_id","product_category_name_english"]],on="product_id",how="left")
-    orders=tables["olist_orders_dataset"]
-    customer=tables["olist_customers_dataset"][["customer_id","customer_unique_id","customer_state"]]
-    enriched=items.merge(orders[["order_id","customer_id"]],on="order_id",how="left").merge(customer,on="customer_id",how="left")
-    dims=[("product_category_name_english","category"),("seller_id","seller"),("customer_unique_id","customer"),("customer_state","state")]
-    summary=[]
-    for col,label in dims:
-        p=enriched.groupby(col,dropna=False).agg(revenue=("price","sum"),orders=("order_id","nunique"),items=("order_id","size")).reset_index().sort_values("revenue",ascending=False)
-        p["revenue_share_pct"]=100*p.revenue/p.revenue.sum(); p["cumulative_revenue_pct"]=p.revenue_share_pct.cumsum(); p["cumulative_entity_pct"]=100*np.arange(1,len(p)+1)/max(1,len(p))
-        p["at_or_before_80pct"]=p.cumulative_revenue_pct.shift(fill_value=0)<80
-        target=int(np.searchsorted(p.cumulative_revenue_pct.to_numpy(),80,side="left")+1) if len(p) else 0
-        summary.append({"dimension":label,"entities":len(p),"entities_to_reach_80pct":target,"entity_share_to_reach_80pct_pct":round(100*target/max(1,len(p)),2),"top_entity":str(p.iloc[0][col]) if len(p) else "","top_entity_revenue_share_pct":float(p.iloc[0].revenue_share_pct) if len(p) else np.nan})
-        save(p,f"pareto_{label}")
-    save(pd.DataFrame(summary),"pareto_summary")
-    fig,ax=plt.subplots(figsize=(8,4)); top=pd.read_csv(TABLES_DIR/"pareto_category.csv").head(15)
-    key=top.columns[0]; ax.bar(top[key].fillna("unknown").astype(str),top.revenue,color="#59A14F"); ax.tick_params(axis="x",rotation=55); ax.set_ylabel("Revenue (BRL)"); ax.set_title("Top product categories by revenue"); fig.tight_layout(); fig.savefig(FIGURES_DIR/"pareto_top_categories.png"); plt.close(fig)
-    # Count orders per seller and negative reviews by seller/category.
-    seller_orders=items.groupby("seller_id").order_id.nunique().rename("orders").reset_index().sort_values("orders",ascending=False)
-    seller_orders["cumulative_order_pct"]=100*seller_orders.orders.cumsum()/seller_orders.orders.sum(); save(seller_orders,"orders_per_seller")
-    rev=tables["olist_order_reviews_dataset"].merge(orders[["order_id"]],on="order_id",how="inner").merge(items[["order_id","seller_id","product_id"]],on="order_id",how="left").merge(products[["product_id","product_category_name_english"]],on="product_id",how="left")
-    neg=rev[rev.review_score<=2]
-    for col,label in [("seller_id","seller"),("product_category_name_english","category")]:
-        n=neg.groupby(col).size().rename("negative_reviews").reset_index().sort_values("negative_reviews",ascending=False)
-        n["cumulative_negative_review_pct"]=100*n.negative_reviews.cumsum()/max(1,n.negative_reviews.sum()); save(n,f"negative_reviews_{label}")
+def pareto(tables: dict[str, pd.DataFrame]) -> None:
+    products = translated_products(tables)
+    items = tables["olist_order_items_dataset"].merge(
+        products[["product_id", "product_category_name_english", "category_group"]],
+        on="product_id",
+        how="left",
+    )
+    orders = tables["olist_orders_dataset"]
+    customer = tables["olist_customers_dataset"][["customer_id", "customer_unique_id", "customer_state"]]
+    enriched = (
+        items.merge(orders[["order_id", "customer_id"]], on="order_id", how="left")
+        .merge(customer, on="customer_id", how="left")
+    )
+    dims = [
+        ("product_category_name_english", "category"),
+        ("category_group", "category_group"),
+        ("seller_id", "seller"),
+        ("customer_unique_id", "customer"),
+        ("customer_state", "state"),
+    ]
+    summary = []
+    for col, label in dims:
+        p = (
+            enriched.groupby(col, dropna=False)
+            .agg(revenue=("price", "sum"), orders=("order_id", "nunique"), items=("order_id", "size"))
+            .reset_index()
+            .sort_values("revenue", ascending=False)
+        )
+        p["revenue_share_pct"] = 100 * p.revenue / p.revenue.sum()
+        p["cumulative_revenue_pct"] = p.revenue_share_pct.cumsum()
+        p["cumulative_entity_pct"] = 100 * np.arange(1, len(p) + 1) / max(1, len(p))
+        p["at_or_before_80pct"] = p.cumulative_revenue_pct.shift(fill_value=0) < 80
+        target = int(np.searchsorted(p.cumulative_revenue_pct.to_numpy(), 80, side="left") + 1) if len(p) else 0
+        top20_k = max(1, round(len(p) * 0.2)) if len(p) else 0
+        summary.append({
+            "dimension": label,
+            "entities": len(p),
+            "entities_to_reach_80pct": target,
+            "entity_share_to_reach_80pct_pct": round(100 * target / max(1, len(p)), 2),
+            "top_20pct_revenue_share_pct": round(float(p.iloc[:top20_k].revenue_share_pct.sum()), 2) if len(p) else np.nan,
+            "top_entity": str(p.iloc[0][col]) if len(p) else "",
+            "top_entity_revenue_share_pct": float(p.iloc[0].revenue_share_pct) if len(p) else np.nan,
+        })
+        save(p, f"pareto_{label}")
+    save(pd.DataFrame(summary), "pareto_summary")
 
 
 def cramers_v(x:pd.Series,y:pd.Series)->float:

@@ -1,0 +1,14 @@
+﻿table_name,table_type,rows,columns,null_cells
+dim_date,DIMENSION,801,13,1
+dim_time,DIMENSION,25,6,0
+dim_geography,DIMENSION,19174,8,328
+dim_customer,DIMENSION,96097,10,0
+dim_seller,DIMENSION,3096,9,0
+dim_product,DIMENSION,32952,15,15
+dim_order_status,DIMENSION,9,4,0
+dim_payment_type,DIMENSION,6,4,0
+dim_review_score,DIMENSION,6,4,0
+fact_order_items,FACT,112650,18,555
+fact_order_fulfillment,FACT,99441,28,10853
+fact_payments,FACT,103886,11,0
+fact_reviews,FACT,99224,15,0

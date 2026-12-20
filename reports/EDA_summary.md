@@ -7,7 +7,8 @@
 
 ## Pareto doanh thu
 
-- **category**: 25.0% entities đầu tiên tạo 80% doanh thu (top entity: `health_beauty`, share 9.26%).
+- **category**: 24.32% entities đầu tiên tạo 80% doanh thu (top entity: `health_beauty`, share 9.26%).
+- **category_group**: 41.67% entities đầu tiên tạo 80% doanh thu (top entity: `Nhà cửa & Đời sống`, share 27.39%).
 - **seller**: 17.58% entities đầu tiên tạo 80% doanh thu (top entity: `4869f7a5dfa277a7dca6462dcf3b52b2`, share 1.69%).
 - **customer**: 44.89% entities đầu tiên tạo 80% doanh thu (top entity: `0a0a92112bd4c708ca5fde585afaa872`, share 0.10%).
 - **state**: 25.93% entities đầu tiên tạo 80% doanh thu (top entity: `SP`, share 38.28%).

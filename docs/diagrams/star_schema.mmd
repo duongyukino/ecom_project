@@ -1,25 +1,27 @@
 erDiagram
-    DIM_CUSTOMER ||--o{ FACT_ORDERS_STAR : customer_key
-    DIM_CUSTOMER ||--o{ FACT_ORDER_ITEMS_STAR : customer_key
-    DIM_SELLER ||--o{ FACT_ORDER_ITEMS_STAR : seller_key
-    DIM_PRODUCT ||--o{ FACT_ORDER_ITEMS_STAR : product_key
-    DIM_DATE ||--o{ FACT_ORDERS_STAR : purchase_date_key
-    DIM_DATE ||--o{ FACT_ORDER_ITEMS_STAR : purchase_date_key
-    FACT_ORDERS_STAR {
-        string order_id
-        bigint customer_key
-        int purchase_date_key
-        int item_count
-        double item_revenue
-        double payment_total
-    }
-    FACT_ORDER_ITEMS_STAR {
-        string order_id
-        int order_item_id
-        bigint customer_key
-        bigint seller_key
-        bigint product_key
-        int purchase_date_key
-        double price
-        double freight_value
-    }
+    DIM_DATE ||--o{ FACT_ORDER_ITEMS : purchase_date_key
+    DIM_TIME ||--o{ FACT_ORDER_ITEMS : purchase_time_key
+    DIM_CUSTOMER ||--o{ FACT_ORDER_ITEMS : customer_key
+    DIM_GEOGRAPHY ||--o{ FACT_ORDER_ITEMS : customer_geo_key
+    DIM_GEOGRAPHY ||--o{ FACT_ORDER_ITEMS : seller_geo_key
+    DIM_SELLER ||--o{ FACT_ORDER_ITEMS : seller_key
+    DIM_PRODUCT ||--o{ FACT_ORDER_ITEMS : product_key
+    DIM_ORDER_STATUS ||--o{ FACT_ORDER_ITEMS : status_key
+
+    DIM_DATE ||--o{ FACT_ORDER_FULFILLMENT : "5 role-playing dates"
+    DIM_TIME ||--o{ FACT_ORDER_FULFILLMENT : purchase_time_key
+    DIM_CUSTOMER ||--o{ FACT_ORDER_FULFILLMENT : customer_key
+    DIM_GEOGRAPHY ||--o{ FACT_ORDER_FULFILLMENT : customer_geo_key
+    DIM_ORDER_STATUS ||--o{ FACT_ORDER_FULFILLMENT : status_key
+
+    DIM_DATE ||--o{ FACT_PAYMENTS : purchase_date_key
+    DIM_CUSTOMER ||--o{ FACT_PAYMENTS : customer_key
+    DIM_GEOGRAPHY ||--o{ FACT_PAYMENTS : customer_geo_key
+    DIM_ORDER_STATUS ||--o{ FACT_PAYMENTS : status_key
+    DIM_PAYMENT_TYPE ||--o{ FACT_PAYMENTS : payment_type_key
+
+    DIM_DATE ||--o{ FACT_REVIEWS : "creation & answer dates"
+    DIM_CUSTOMER ||--o{ FACT_REVIEWS : customer_key
+    DIM_GEOGRAPHY ||--o{ FACT_REVIEWS : customer_geo_key
+    DIM_ORDER_STATUS ||--o{ FACT_REVIEWS : status_key
+    DIM_REVIEW_SCORE ||--o{ FACT_REVIEWS : review_score_key

@@ -1,7 +1,11 @@
-"""Orchestrate the complete EDA + ETL pipeline for Olist.
+"""Orchestrate the complete EDA + ETL pipeline for Olist (Kimball 9 Dim + 4 Fact -> MySQL).
 
-Run full pipeline: python main.py
-Run ETL only (skip regenerating EDA charts): python main.py --skip-eda
+Run full pipeline + MySQL load:
+    set DB_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost:3306
+    python main.py --skip-eda
+
+Run ETL & export Parquet/CSV/SQL without touching MySQL yet:
+    python main.py --skip-eda --skip-db
 """
 from __future__ import annotations
 
@@ -12,18 +16,23 @@ import time
 from src.clean import clean
 from src.config import FIGURES_DIR, RAW_DIR, TABLES_DIR
 from src.extract import extract
-from src.load import DEFAULT_DB_URL, DW_LOAD_ORDER, STAGING_TABLES, load_outputs
+from src.load import DEFAULT_DB_URL, DIM_TABLES, FACT_TABLES, STAGING_TABLES, load_outputs
 from src.profile import build_issue_log, run_eda
 from src.standardize import standardize
 from src.validate import validate
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Olist EDA + ETL Pipeline")
+    parser = argparse.ArgumentParser(description="Olist EDA + ETL Pipeline (9 Dim + 4 Fact -> MySQL)")
     parser.add_argument(
         "--skip-eda",
         action="store_true",
-        help="Bỏ qua bước chạy lại biểu đồ EDA để chỉ thực thi nhanh luồng ETL -> PostgreSQL",
+        help="Bỏ qua bước sinh lại biểu đồ EDA để chạy nhanh luồng ETL -> MySQL",
+    )
+    parser.add_argument(
+        "--skip-db",
+        action="store_true",
+        help="Chỉ xuất Parquet/CSV/DDL SQL + đối soát meta_audit, bỏ qua nạp MySQL",
     )
     return parser.parse_args()
 
@@ -38,10 +47,10 @@ def main() -> None:
     if len(list(RAW_DIR.glob("*.csv"))) != 9:
         raise FileNotFoundError(f"Cần 9 CSV trong {RAW_DIR}")
 
-    # 1. Extract: immutable source CSV -> staging DataFrames
+    # 1. Extract
     staged, extract_log = extract()
 
-    # 2. Validate: configured YAML rules and referential/temporal checks
+    # 2. Validate
     rule_results, row_flags = validate(staged)
     rule_results.to_csv(TABLES_DIR / "business_rules_result.csv", index=False)
     missing_schema = rule_results[
@@ -51,7 +60,7 @@ def main() -> None:
         details = ", ".join(f"{r.table}.{r.column}" for r in missing_schema.itertuples(index=False))
         raise ValueError(f"Dừng pipeline: thiếu cột bắt buộc trong schema: {details}")
 
-    # 3. Transform: reject structural records; standardize 9 source tables & build 7 Star Schema tables
+    # 3. Transform (Clean + Standardize -> 9 Dim + 4 Fact)
     cleaned, transform_log, rejected = clean(staged, row_flags)
     if not transform_log.empty:
         transform_log["batch_id"] = extract_log["batch_id"].iloc[0]
@@ -59,31 +68,33 @@ def main() -> None:
         transform_log["business_rule_violations"] = transform_log["table"].map(violations).fillna(0).astype(int)
     cleaned, transform_log = standardize(cleaned, transform_log)
 
-    # 4. Load: PostgreSQL (staging, dw, mart) + Parquet exports + audit trail
-    transform_log = load_outputs(cleaned, transform_log, rejected, started, db_url=db_url)
+    # 4. Load (Parquet + CSV + MySQL DDL + optional MySQL load + meta_audit)
+    transform_log, meta_audit = load_outputs(
+        cleaned, transform_log, rejected, started, db_url=db_url, skip_db=args.skip_db
+    )
     extract_log.to_csv(TABLES_DIR / "extract_log.csv", index=False)
 
-    # 5. EDA & Issue Log (chạy trên dữ liệu gốc trước khi làm sạch)
+    # 5. EDA & Issue Log
     if not args.skip_eda:
         run_eda(staged)
     issue_log = build_issue_log(rule_results, rejected)
 
-    # 6. Đối soát nhanh kết quả Star Schema sau khi nạp
-    loaded_staging = sum(1 for t in STAGING_TABLES if t in cleaned)
-    loaded_dw = sum(1 for t in DW_LOAD_ORDER if t in cleaned)
-    orders_cnt = len(cleaned["fact_orders"]) if "fact_orders" in cleaned else 0
-    items_cnt = len(cleaned["fact_order_items"]) if "fact_order_items" in cleaned else 0
-
-    print("-" * 65)
-    print(f"Hoàn tất {'ETL' if args.skip_eda else 'EDA + ETL'} trong {time.time() - started:.1f}s")
-    print(f"Raw (read-only) : {RAW_DIR}")
-    print(f"Staging Parquet : data/staging/ ({loaded_staging}/9 bảng)")
-    print(f"Power BI Parquet: powerbi/exports/ ({loaded_dw}/7 bảng Star Schema)")
-    print("PostgreSQL      : schemas [staging, dw, mart] (đã gắn PK & FK)")
-    print(f"Star Schema Rows: fact_orders = {orders_cnt:,} | fact_order_items = {items_cnt:,}")
-    print(f"Rejected rows   : {len(rejected):,} -> data/rejected/rejected_records.parquet")
-    print(f"Issue Log       : {len(issue_log):,} issues")
-    print("-" * 65)
+    # 6. Print clean reconciliation summary
+    passed = int((meta_audit["status"] == "PASS").sum())
+    print("=" * 72)
+    print(f"HOÀN TẤT {'ETL' if args.skip_eda else 'EDA + ETL'} (KIMBALL 9 DIM + 4 FACT) TRONG {time.time() - started:.1f}s")
+    print(f"  Staging Parquet : data/staging/ ({sum(t in cleaned for t in STAGING_TABLES)}/9 bảng)")
+    print(f"  Power BI Exports: powerbi/exports/ (Parquet) & exports_csv/ (CSV) — 9 Dim + 4 Fact")
+    print(f"  MySQL DDL       : sql/dw_schema_mysql.sql | Nạp MySQL: {'ĐÃ NẠP' if not args.skip_db else 'BỎ QUA (--skip-db)'}")
+    print(f"  Meta Audit      : {passed}/{len(meta_audit)} phép đối soát PASS")
+    print(f"  Rejected rows   : {len(rejected):,} -> data/rejected/rejected_records.parquet")
+    print("  --- Dimensions (9 bảng) ---")
+    for t in DIM_TABLES:
+        print(f"    {t:22s}: {len(cleaned[t]):>8,d} dòng × {cleaned[t].shape[1]:>2d} cột")
+    print("  --- Facts (4 bảng) ---")
+    for t in FACT_TABLES:
+        print(f"    {t:22s}: {len(cleaned[t]):>8,d} dòng × {cleaned[t].shape[1]:>2d} cột")
+    print("=" * 72)
 
 
 if __name__ == "__main__":

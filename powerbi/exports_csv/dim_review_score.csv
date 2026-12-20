@@ -1,0 +1,7 @@
+﻿review_score_key,review_score_value,score_label,sentiment_group
+-1,-1,Chưa đánh giá,Chưa xác định
+1,1,1 sao - Rất tệ,Tiêu cực (1–2★)
+2,2,2 sao - Tệ,Tiêu cực (1–2★)
+3,3,3 sao - Bình thường,Trung lập (3★)
+4,4,4 sao - Tốt,Tích cực (4–5★)
+5,5,5 sao - Rất tốt,Tích cực (4–5★)

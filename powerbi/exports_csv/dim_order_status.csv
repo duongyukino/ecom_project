@@ -1,0 +1,10 @@
+﻿status_key,order_status,status_group,is_completed_status
+-1,unknown,Chưa xác định,0
+1,created,Đang xử lý,0
+2,approved,Đang xử lý,0
+3,invoiced,Đang xử lý,0
+4,processing,Đang xử lý,0
+5,shipped,Đang giao,0
+6,delivered,Hoàn tất,1
+7,canceled,Hủy / Hết hàng,0
+8,unavailable,Hủy / Hết hàng,0

@@ -1,5 +1,6 @@
-dimension,entities,entities_to_reach_80pct,entity_share_to_reach_80pct_pct,top_entity,top_entity_revenue_share_pct
-category,72,18,25.0,health_beauty,9.260699940214002
-seller,3095,544,17.58,4869f7a5dfa277a7dca6462dcf3b52b2,1.688336120818117
-customer,95420,42831,44.89,0a0a92112bd4c708ca5fde585afaa872,0.09888428726247436
-state,27,7,25.93,SP,38.280543287049234
+﻿dimension,entities,entities_to_reach_80pct,entity_share_to_reach_80pct_pct,top_20pct_revenue_share_pct,top_entity,top_entity_revenue_share_pct
+category,74,18,24.32,76.29,health_beauty,9.260699940214003
+category_group,12,5,41.67,43.43,Nhà cửa & Đời sống,27.39083323674825
+seller,3095,544,17.58,82.69,4869f7a5dfa277a7dca6462dcf3b52b2,1.688336120818117
+customer,95420,42831,44.89,56.76,0a0a92112bd4c708ca5fde585afaa872,0.09888428726247436
+state,27,7,25.93,73.91,SP,38.280543287049234

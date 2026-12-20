@@ -1,65 +1,521 @@
--- Import these measures after loading the two Power BI views.
--- Format monetary measures as BRL with two decimal places and rates as percentages.
+-- =============================================================================
+-- THƯ VIỆN DAX MEASURES — DỰ ÁN OLIST E-COMMERCE DW & BI (MYSQL olist_dw)
+-- Mô hình: Kimball Galaxy Schema — 9 Dimension + 4 Fact (28 FK, 0 Fact-Fact FK)
+-- Báo cáo: 1 Menu Index + 4 Trang chính [D1–D4] + 3 Trang Drill-through hỗ trợ
+-- Quy ước: Tạo 1 bảng rỗng "_Measures" (Enter Data) rồi tạo các Measure vào từng Display Folder.
+-- =============================================================================
 
-Total Orders = DISTINCTCOUNT(vw_pbi_order_metrics[order_id])
 
-Delivered Orders =
+-- =============================================================================
+-- NHÓM 1 — [D1] KINH DOANH & THANH TOÁN (CP2 + trạng thái CP3)
+-- =============================================================================
+
+Tổng Đơn Toàn Sàn =
+DISTINCTCOUNT(fact_order_fulfillment[order_id])
+
+Số Đơn Có Dòng Hàng =
+DISTINCTCOUNT(fact_order_items[order_id])
+
+Tổng Số Dòng Hàng (Items) =
+COUNTROWS(fact_order_items)
+
+Tổng Tiền Hàng (BRL) =
+SUM(fact_order_items[price])
+
+Tổng Cước Vận Chuyển (BRL) =
+SUM(fact_order_items[freight_value])
+
+Tổng GMV (BRL) =
+SUM(fact_order_items[total_item_value])
+
+-- Mẫu số dùng đúng [Số Đơn Có Dòng Hàng] (98.666) để khớp đồng nhất GMV = Đơn × AOV = 15,84M BRL
+AOV — Giá Trị Đơn TB (BRL) =
+DIVIDE([Tổng GMV (BRL)], [Số Đơn Có Dòng Hàng], 0)
+
+AOV — Tiền Hàng TB / Đơn (BRL) =
+DIVIDE([Tổng Tiền Hàng (BRL)], [Số Đơn Có Dòng Hàng], 0)
+
+Tỷ Lệ Cước / GMV (%) =
+DIVIDE([Tổng Cước Vận Chuyển (BRL)], [Tổng GMV (BRL)], 0)
+
+Số Sản Phẩm / Đơn (UPT) =
+DIVIDE([Tổng Số Dòng Hàng (Items)], [Số Đơn Có Dòng Hàng], 0)
+
+-- --- Time Intelligence (Yêu cầu Mark dim_date[full_date] as Date Table) ---
+GMV Cùng Kỳ Năm Trước (BRL) =
 CALCULATE(
-    [Total Orders],
-    vw_pbi_order_metrics[order_status] = "delivered"
+    [Tổng GMV (BRL)],
+    SAMEPERIODLASTYEAR(dim_date[full_date])
 )
 
-Delivered Rate = DIVIDE([Delivered Orders], [Total Orders])
+Tăng Trưởng GMV YoY (%) =
+DIVIDE([Tổng GMV (BRL)] - [GMV Cùng Kỳ Năm Trước (BRL)], [GMV Cùng Kỳ Năm Trước (BRL)])
 
-Item Revenue BRL = SUM(vw_pbi_item_metrics[price])
+GMV Tháng Trước (BRL) =
+CALCULATE(
+    [Tổng GMV (BRL)],
+    DATEADD(dim_date[full_date], -1, MONTH)
+)
 
-Freight BRL = SUM(vw_pbi_item_metrics[freight_value])
+Tăng Trưởng GMV MoM (%) =
+DIVIDE([Tổng GMV (BRL)] - [GMV Tháng Trước (BRL)], [GMV Tháng Trước (BRL)])
 
-Items Plus Freight BRL = [Item Revenue BRL] + [Freight BRL]
+-- So sánh chuẩn hóa 8 tháng đầu năm (01–08/2018 vs 01–08/2017 — loại nhiễu tháng thiếu đầu/cuối)
+GMV 8T 2017 (BRL) =
+CALCULATE(
+    [Tổng GMV (BRL)],
+    dim_date[year] = 2017,
+    dim_date[month] >= 1 && dim_date[month] <= 8
+)
 
-Average Order Item Revenue BRL =
+GMV 8T 2018 (BRL) =
+CALCULATE(
+    [Tổng GMV (BRL)],
+    dim_date[year] = 2018,
+    dim_date[month] >= 1 && dim_date[month] <= 8
+)
+
+Tăng Trưởng GMV YoY 8T (%) =
+DIVIDE([GMV 8T 2018 (BRL)] - [GMV 8T 2017 (BRL)], [GMV 8T 2017 (BRL)])
+
+Đơn Có Item 8T 2017 =
+CALCULATE(
+    [Số Đơn Có Dòng Hàng],
+    dim_date[year] = 2017,
+    dim_date[month] >= 1 && dim_date[month] <= 8
+)
+
+Đơn Có Item 8T 2018 =
+CALCULATE(
+    [Số Đơn Có Dòng Hàng],
+    dim_date[year] = 2018,
+    dim_date[month] >= 1 && dim_date[month] <= 8
+)
+
+Tăng Trưởng Đơn Có Item YoY 8T (%) =
+DIVIDE([Đơn Có Item 8T 2018] - [Đơn Có Item 8T 2017], [Đơn Có Item 8T 2017])
+
+-- --- Thanh toán (Tính độc lập trên fact_payments — chống Fan-trap tuyệt đối) ---
+Tổng Giá Trị Thanh Toán (BRL) =
+SUM(fact_payments[payment_value])
+
+Số Lượt Thanh Toán =
+COUNTROWS(fact_payments)
+
+Tỷ Trọng Thẻ Tín Dụng (%) =
 DIVIDE(
-    SUM(vw_pbi_order_metrics[item_revenue]),
-    [Total Orders]
-)
-
-Late Orders =
-CALCULATE(
-    [Total Orders],
-    vw_pbi_order_metrics[order_status] = "delivered",
-    vw_pbi_order_metrics[is_late] = TRUE()
-)
-
-Late Order Rate = DIVIDE([Late Orders], [Delivered Orders])
-
-Average Delivery Days = AVERAGE(vw_pbi_order_metrics[delivery_days])
-
-Payment Mismatch Orders =
-CALCULATE(
-    [Total Orders],
-    FILTER(
-        vw_pbi_order_metrics,
-        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
-    )
-)
-
-Mismatch Absolute BRL =
-CALCULATE(
-    SUMX(
-        vw_pbi_order_metrics,
-        ABS(vw_pbi_order_metrics[payment_reconciliation_diff])
+    CALCULATE(
+        [Tổng Giá Trị Thanh Toán (BRL)],
+        dim_payment_type[payment_type] = "credit_card"
     ),
-    FILTER(
-        vw_pbi_order_metrics,
-        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
-    )
+    [Tổng Giá Trị Thanh Toán (BRL)],
+    0
 )
 
-Mismatch Net BRL =
-CALCULATE(
-    SUM(vw_pbi_order_metrics[payment_reconciliation_diff]),
-    FILTER(
-        vw_pbi_order_metrics,
-        ABS(vw_pbi_order_metrics[payment_reconciliation_diff]) > 1
-    )
+Tỷ Trọng Boleto (%) =
+DIVIDE(
+    CALCULATE(
+        [Tổng Giá Trị Thanh Toán (BRL)],
+        dim_payment_type[payment_type] = "boleto"
+    ),
+    [Tổng Giá Trị Thanh Toán (BRL)],
+    0
 )
+
+Số Kỳ Trả Góp TB (Thẻ Tín Dụng) =
+CALCULATE(
+    AVERAGE(fact_payments[payment_installments]),
+    dim_payment_type[payment_type] = "credit_card",
+    fact_payments[payment_installments] > 0
+)
+
+Tỷ Lệ Giao Dịch Có Trả Góp (%) =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_payments), fact_payments[is_installment] = 1),
+    COUNTROWS(fact_payments),
+    0
+)
+
+Chênh Lệch Đối Soát Payment - GMV (BRL) =
+SUM(fact_order_fulfillment[payment_reconciliation_diff])
+
+Số Đơn Lệch Đối Soát (>1 BRL) =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[dq_payment_mismatch] = 1
+)
+
+
+-- =============================================================================
+-- NHÓM 2 — [D2] NGƯỜI BÁN & SẢN PHẨM (CP1 + CP2 · OLAP & PARETO ABC)
+-- =============================================================================
+
+Số Người Bán Hoạt Động =
+DISTINCTCOUNT(fact_order_items[seller_key])
+
+Số Sản Phẩm Phát Sinh Đơn =
+DISTINCTCOUNT(fact_order_items[product_key])
+
+Đơn Giá SP Trung Bình (BRL) =
+DIVIDE([Tổng Tiền Hàng (BRL)], [Tổng Số Dòng Hàng (Items)], 0)
+
+Cước TB / Sản Phẩm (BRL) =
+DIVIDE([Tổng Cước Vận Chuyển (BRL)], [Tổng Số Dòng Hàng (Items)], 0)
+
+-- Theo đúng hàm standardize.py (cum_pct <= 80% trên tiền hàng price): Nhóm A gồm 543 shop (544 shop đạt >=80%)
+Số Shop Nhóm A (Top 80% Tiền Hàng) =
+CALCULATE(
+    DISTINCTCOUNT(dim_seller[seller_key]),
+    dim_seller[seller_abc_tier] = "Nhóm A (Top 80% DT)"
+)
+
+% Tiền Hàng Từ Nhóm A =
+DIVIDE(
+    CALCULATE(
+        [Tổng Tiền Hàng (BRL)],
+        dim_seller[seller_abc_tier] = "Nhóm A (Top 80% DT)"
+    ),
+    [Tổng Tiền Hàng (BRL)],
+    0
+)
+
+-- Pareto động theo Ngành hàng (dùng cho Combo Chart tích lũy trên D2)
+% Tích Lũy Pareto Ngành Hàng =
+VAR CurrentRev = [Tổng Tiền Hàng (BRL)]
+VAR TotalRevAll =
+    CALCULATE([Tổng Tiền Hàng (BRL)], ALLSELECTED(dim_product[product_category_name_english]))
+VAR CumRev =
+    SUMX(
+        FILTER(
+            ALLSELECTED(dim_product[product_category_name_english]),
+            [Tổng Tiền Hàng (BRL)] >= CurrentRev
+        ),
+        [Tổng Tiền Hàng (BRL)]
+    )
+RETURN
+    DIVIDE(CumRev, TotalRevAll, 0)
+
+-- Role-Playing Geography: GMV theo địa lý NGƯỜI BÁN (kích hoạt quan hệ Inactive seller_geo_key)
+GMV Theo Địa Lý Người Bán (BRL) =
+CALCULATE(
+    [Tổng GMV (BRL)],
+    USERELATIONSHIP(fact_order_items[seller_geo_key], dim_geography[geo_key])
+)
+
+Khối Lượng TB Sản Phẩm (g) =
+CALCULATE(
+    AVERAGE(dim_product[product_weight_g]),
+    dim_product[dq_invalid_weight] = 0
+)
+
+Thể Tích Đóng Gói TB (cm3) =
+AVERAGE(dim_product[volume_cm3])
+
+
+-- =============================================================================
+-- NHÓM 3 — [D3] XỬ LÝ ĐƠN & GIAO VẬN (CP3 + CP4 + CP5 · VẬN HÀNH & WHAT-IF)
+-- =============================================================================
+
+Đơn Giao Thành Công (Status Delivered) =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    dim_order_status[order_status] = "delivered"
+)
+
+-- Tập đơn đã giao và đủ mốc ngày giao thực tế để tính SLA (96.470 đơn)
+Số Đơn Giao Hợp Lệ (Đủ Mốc) =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[is_delivered] = 1
+)
+
+Tỷ Lệ Giao Thành Công (%) =
+DIVIDE([Đơn Giao Thành Công (Status Delivered)], [Tổng Đơn Toàn Sàn], 0)
+
+Đơn Hủy & Không Khả Dụng =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[is_canceled] = 1
+)
+
+Tỷ Lệ Hủy & Không Khả Dụng (%) =
+DIVIDE([Đơn Hủy & Không Khả Dụng], [Tổng Đơn Toàn Sàn], 0)
+
+-- Đơn đã bàn giao ĐVVC nhưng chưa ở trạng thái delivered (1.182 đơn)
+Đơn Giao Chưa Hoàn Tất (Sau ĐVVC) =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[carrier_date_key] <> -1,
+    dim_order_status[order_status] <> "delivered"
+)
+
+-- Thời gian 3 công đoạn (lọc dq_timeline_error = 0 để không bị kéo lệch bởi các khoảng âm)
+TG Phê Duyệt Trung Vị (Giờ) =
+CALCULATE(
+    MEDIAN(fact_order_fulfillment[approval_hours]),
+    fact_order_fulfillment[dq_timeline_error] = 0
+)
+
+TG Chuẩn Bị & Bàn Giao TB (Ngày) =
+CALCULATE(
+    AVERAGE(fact_order_fulfillment[seller_handling_days]),
+    fact_order_fulfillment[dq_timeline_error] = 0
+)
+
+TG Chuẩn Bị & Bàn Giao Trung Vị (Ngày) =
+CALCULATE(
+    MEDIAN(fact_order_fulfillment[seller_handling_days]),
+    fact_order_fulfillment[dq_timeline_error] = 0
+)
+
+TG Vận Chuyển ĐVVC TB (Ngày) =
+CALCULATE(
+    AVERAGE(fact_order_fulfillment[carrier_transit_days]),
+    fact_order_fulfillment[dq_timeline_error] = 0
+)
+
+TG Vận Chuyển ĐVVC Trung Vị (Ngày) =
+CALCULATE(
+    MEDIAN(fact_order_fulfillment[carrier_transit_days]),
+    fact_order_fulfillment[dq_timeline_error] = 0
+)
+
+TG Giao Hàng Toàn Trình TB (Ngày) =
+CALCULATE(
+    AVERAGE(fact_order_fulfillment[actual_delivery_days]),
+    fact_order_fulfillment[is_delivered] = 1
+)
+
+TG Giao Hàng Toàn Trình Trung Vị (Ngày) =
+CALCULATE(
+    MEDIAN(fact_order_fulfillment[actual_delivery_days]),
+    fact_order_fulfillment[is_delivered] = 1
+)
+
+-- Giao trễ tính theo mốc 00:00 ngày giao dự kiến (delivered_customer_date > estimated_delivery_date = 8,11%)
+Đơn Giao Trễ (Mốc 00:00) =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[is_late_delivery] = 1
+)
+
+Tỷ Lệ Giao Trễ — Mốc 00:00 (%) =
+DIVIDE([Đơn Giao Trễ (Mốc 00:00)], [Số Đơn Giao Hợp Lệ (Đủ Mốc)], 0)
+
+Tỷ Lệ Giao Đúng Hạn (%) =
+1 - [Tỷ Lệ Giao Trễ — Mốc 00:00 (%)]
+
+Số Ngày Trễ TB (Nhóm Đơn Trễ) =
+CALCULATE(
+    AVERAGE(fact_order_fulfillment[delivery_delay_days]),
+    fact_order_fulfillment[is_late_delivery] = 1
+)
+
+-- Bàn giao trễ hạn (tính trên tập đơn đã có mốc bàn giao ĐVVC: 9,07%)
+Số Đơn Đã Bàn Giao ĐVVC =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[carrier_date_key] <> -1
+)
+
+Đơn Bàn Giao Trễ Hạn =
+CALCULATE(
+    [Tổng Đơn Toàn Sàn],
+    fact_order_fulfillment[is_seller_late] = 1
+)
+
+Tỷ Lệ Bàn Giao Trễ Hạn (%) =
+DIVIDE([Đơn Bàn Giao Trễ Hạn], [Số Đơn Đã Bàn Giao ĐVVC], 0)
+
+-- Role-Playing Date: Đếm đơn theo NGÀY GIAO THỰC TẾ (kích hoạt quan hệ Inactive delivered_date_key)
+Đơn Giao Theo Ngày Giao Thực Tế =
+CALCULATE(
+    [Số Đơn Giao Hợp Lệ (Đủ Mốc)],
+    USERELATIONSHIP(fact_order_fulfillment[delivered_date_key], dim_date[date_key])
+)
+
+Tỷ Lệ Giao Trễ Theo Ngày Giao (%) =
+CALCULATE(
+    [Tỷ Lệ Giao Trễ — Mốc 00:00 (%)],
+    USERELATIONSHIP(fact_order_fulfillment[delivered_date_key], dim_date[date_key])
+)
+
+-- Tuyến Nội bang vs Liên bang & Khoảng cách
+Tỷ Lệ Dòng Hàng Liên Bang (%) =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_order_items), fact_order_items[is_same_state] = 0),
+    COUNTROWS(fact_order_items),
+    0
+)
+
+Khoảng Cách Vận Chuyển TB (km) =
+AVERAGE(fact_order_items[distance_km])
+
+-- --- MÔ PHỎNG WHAT-IF (Tạo Parameter "Giam Tre Ban Giao %" từ 0 đến 1, bước 0.1) ---
+-- Nếu chưa tạo bảng Parameter, chạy trước: Modeling -> New Parameter -> Numeric Range -> Name: "Giam Tre Ban Giao" (0 to 1, inc 0.1)
+Số Đơn Giao Trễ Cứu Được (What-If) =
+VAR PctReduction = SELECTEDVALUE('Giam Tre Ban Giao'[Giam Tre Ban Giao], 0.30)
+VAR LateRateWhenSellerLate =
+    CALCULATE([Tỷ Lệ Giao Trễ — Mốc 00:00 (%)], fact_order_fulfillment[is_seller_late] = 1)
+VAR LateRateWhenSellerOK =
+    CALCULATE([Tỷ Lệ Giao Trễ — Mốc 00:00 (%)], fact_order_fulfillment[is_seller_late] = 0)
+VAR RiskGap = MAX(0, LateRateWhenSellerLate - LateRateWhenSellerOK)
+VAR DeliveredSellerLate =
+    CALCULATE([Số Đơn Giao Hợp Lệ (Đủ Mốc)], fact_order_fulfillment[is_seller_late] = 1)
+RETURN
+    ROUND(DeliveredSellerLate * PctReduction * RiskGap, 0)
+
+Tỷ Lệ Giao Trễ Dự Kiến (What-If %) =
+DIVIDE(
+    [Đơn Giao Trễ (Mốc 00:00)] - [Số Đơn Giao Trễ Cứu Được (What-If)],
+    [Số Đơn Giao Hợp Lệ (Đủ Mốc)],
+    0
+)
+
+
+-- =============================================================================
+-- NHÓM 4 — [D4] KHÁCH HÀNG & TRẢI NGHIỆM (CP6 + liên kết CP2, CP5)
+-- =============================================================================
+
+Tổng Khách Hàng Thực =
+DISTINCTCOUNT(fact_order_fulfillment[customer_key])
+
+Số Khách Mua Lại (>=2 Đơn) =
+CALCULATE(
+    DISTINCTCOUNT(fact_order_fulfillment[customer_key]),
+    dim_customer[customer_type] = "Khách mua lại"
+)
+
+Tỷ Lệ Khách Mua Lại (%) =
+DIVIDE([Số Khách Mua Lại (>=2 Đơn)], [Tổng Khách Hàng Thực], 0)
+
+Tần Suất Đặt Đơn / Khách =
+DIVIDE([Tổng Đơn Toàn Sàn], [Tổng Khách Hàng Thực], 0)
+
+-- Tách bạch 2 cách đếm (do 1 đơn có thể có >1 bản ghi đánh giá)
+Số Bản Ghi Đánh Giá =
+COUNTROWS(fact_reviews)
+
+Số Đơn Có Đánh Giá =
+DISTINCTCOUNT(fact_reviews[order_id])
+
+Điểm Đánh Giá TB (CSAT) =
+AVERAGE(fact_reviews[review_score])
+
+Số Đánh Giá Thấp (1–2★) =
+CALCULATE(
+    COUNTROWS(fact_reviews),
+    fact_reviews[is_negative_review] = 1
+)
+
+-- Quy ước nhóm: điểm 1–2 sao là đánh giá thấp
+Tỷ Lệ Đánh Giá Thấp 1–2★ (%) =
+DIVIDE([Số Đánh Giá Thấp (1–2★)], [Số Bản Ghi Đánh Giá], 0)
+
+Tỷ Lệ Đánh Giá 5★ (%) =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_reviews), fact_reviews[review_score] = 5),
+    [Số Bản Ghi Đánh Giá],
+    0
+)
+
+Tỷ Lệ Đánh Giá Có Bình Luận (%) =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_reviews), fact_reviews[has_comment] = 1),
+    [Số Bản Ghi Đánh Giá],
+    0
+)
+
+TG Phản Hồi Khảo Sát Trung Vị (Giờ) =
+MEDIAN(fact_reviews[response_hours])
+
+-- Đối chiếu điểm ĐG theo 3 nhóm trạng thái giao vận (dùng TREATAS để không tạo Fact-Fact FK!)
+Điểm ĐG TB — Nhóm Giao Đúng Hạn =
+VAR OnTimeOrders =
+    CALCULATETABLE(
+        VALUES(fact_order_fulfillment[order_id]),
+        fact_order_fulfillment[is_delivered] = 1,
+        fact_order_fulfillment[is_late_delivery] = 0
+    )
+RETURN
+    CALCULATE([Điểm Đánh Giá TB (CSAT)], TREATAS(OnTimeOrders, fact_reviews[order_id]))
+
+Điểm ĐG TB — Nhóm Giao Trễ =
+VAR LateOrders =
+    CALCULATETABLE(
+        VALUES(fact_order_fulfillment[order_id]),
+        fact_order_fulfillment[is_delivered] = 1,
+        fact_order_fulfillment[is_late_delivery] = 1
+    )
+RETURN
+    CALCULATE([Điểm Đánh Giá TB (CSAT)], TREATAS(LateOrders, fact_reviews[order_id]))
+
+Điểm ĐG TB — Nhóm Chưa Hoàn Tất =
+VAR UndelOrders =
+    CALCULATETABLE(
+        VALUES(fact_order_fulfillment[order_id]),
+        dim_order_status[order_status] <> "delivered"
+    )
+RETURN
+    CALCULATE([Điểm Đánh Giá TB (CSAT)], TREATAS(UndelOrders, fact_reviews[order_id]))
+
+Chênh Lệch Điểm (Đúng Hạn - Giao Trễ) =
+[Điểm ĐG TB — Nhóm Giao Đúng Hạn] - [Điểm ĐG TB — Nhóm Giao Trễ]
+
+
+-- =============================================================================
+-- NHÓM 5 — ĐỊNH DẠNG CÓ ĐIỀU KIỆN & CẢNH BÁO NGƯỠNG (XANH / VÀNG / ĐỎ)
+-- Dùng trong Format Visual -> Callout Value / Background -> Conditional Formatting -> Field Value
+-- =============================================================================
+
+Màu Cảnh Báo — Giao Trễ =
+VAR v = [Tỷ Lệ Giao Trễ — Mốc 00:00 (%)]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(v), "#64748B",
+        v <= 0.05, "#15803D",    -- Xanh (Đạt <= 5%)
+        v <= 0.08, "#D97706",    -- Vàng (Theo dõi 5–8%)
+        "#DC2626"                -- Đỏ (Cảnh báo > 8%)
+    )
+
+Nhãn Cảnh Báo — Giao Trễ =
+VAR v = [Tỷ Lệ Giao Trễ — Mốc 00:00 (%)]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(v), "Chưa có dữ liệu",
+        v <= 0.05, "● XANH · Đạt mục tiêu (≤5%)",
+        v <= 0.08, "● VÀNG · Cần theo dõi (5–8%)",
+        "● ĐỎ · Vượt ngưỡng cảnh báo (>8%)"
+    )
+
+Màu Cảnh Báo — Bàn Giao Trễ =
+VAR v = [Tỷ Lệ Bàn Giao Trễ Hạn (%)]
+RETURN
+    SWITCH(TRUE(), v <= 0.05, "#15803D", v <= 0.08, "#D97706", "#DC2626")
+
+Màu Cảnh Báo — Khách Mua Lại =
+VAR v = [Tỷ Lệ Khách Mua Lại (%)]
+RETURN
+    SWITCH(TRUE(), v >= 0.15, "#15803D", v >= 0.08, "#D97706", "#DC2626")
+
+Màu Cảnh Báo — CSAT =
+VAR v = [Điểm Đánh Giá TB (CSAT)]
+RETURN
+    SWITCH(TRUE(), v >= 4.30, "#15803D", v >= 4.00, "#D97706", "#DC2626")
+
+Màu Cảnh Báo — Tỷ Lệ Cước =
+VAR v = [Tỷ Lệ Cước / GMV (%)]
+RETURN
+    SWITCH(TRUE(), v <= 0.12, "#15803D", v <= 0.15, "#D97706", "#DC2626")
+
+-- Hiển thị GMV gọn chuẩn tiếng Việt (VD: "15,84 tr BRL")
+GMV Hiển Thị Gọn =
+VAR v = [Tổng GMV (BRL)]
+RETURN
+    IF(
+        v >= 1000000,
+        FORMAT(v / 1000000, "#,##0.00") & " tr BRL",
+        FORMAT(v / 1000, "#,##0.0") & " nghìn BRL"
+    )
